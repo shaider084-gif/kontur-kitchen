@@ -42,7 +42,7 @@ modal(types[i].n,'<p>'+types[i].w+' × '+types[i].h+' × '+types[i].d+' мм</p>
 function add(t,copy=false,separate=false){if(!separate&&types[copy?p.a[sel].t:t].k==="corner")return pickCorner(copy?p.a[sel].t:t,copy);if(!copy&&!separate&&types[t].heat!=null)return heatChoice(t);let m=copy?{...p.a[sel]}:item(t)
 for(let i=0;i<4;i++){m.r=[0,3,1,2][i];let [w,d]=dims(m);let xs=[0,p.W-w],zs=[0,p.D-d];for(let b of p.a){let [u,v]=dims(b);xs.push(b.x+u,b.x-w);zs.push(b.z+v,b.z-d)}
 for(let z of i===0?[0]:i===3?[p.D-d]:zs)for(let x of i===1?[p.W-w]:i===2?[0]:xs){m.x=x;m.z=z;if(!conflict(m)){record();focusMode=false;panel.scrollTop=0;sel=p.a.push(m)-1;layer.value=level(m);tab=3;refresh();return}}}if(types[m.t].c===4){m.r=0;for(let z=0;z+m.d<=p.D;z+=50)for(let x=0;x+m.w<=p.W;x+=50){m.x=x;m.z=z;if(!conflict(m)){record();sel=p.a.push(m)-1;layer.value=level(m);tab=3;panel.scrollTop=0;refresh();return}}}notify('Нет места у стен. Освободите место или увеличьте комнату.')}
-function change(k,v){record();let m=tab===1?p:p.a[sel];m[k]=v;if(k==="side"||k==="window"&&v)faceWindow();if(m.top!=null)m.offset=Math.trunc(offsetX(m));if(m.t!=null&&isCorner(m)){m.w=Math.max(m.w,types[m.t].depth+150);m.d=Math.max(m.d,types[m.t].depth+150)}if(k==='r'){let [w,d]=dims(m);m.x=clamp(m.x,0,p.W-w);m.z=clamp(m.z,0,p.D-d)}refresh()}
+function change(k,v){record();let m=tab===1?p:p.a[sel];if(m.t!=null&&isCorner(m)&&(k==='w'||k==='d')){resizeWing(m,k,v);refresh();return}m[k]=v;if(k==="side"||k==="window"&&v)faceWindow();if(m.top!=null)m.offset=Math.trunc(offsetX(m));if(m.t!=null&&isCorner(m)){m.w=Math.max(m.w,types[m.t].depth+150);m.d=Math.max(m.d,types[m.t].depth+150)}if(k==='r'){let [w,d]=dims(m);m.x=clamp(m.x,0,p.W-w);m.z=clamp(m.z,0,p.D-d)}refresh()}
 function removeItem(){if(sel<0)return;record();p.a.splice(sel,1);sel=-1;tab=0;refresh()}
 function field(k,title,min,max=12000){return '<label>'+title+'<input type="number" min="'+min+'" max="'+max+'" value="'+((tab===1?p:p.a[sel])[k]??0)+'" onchange="change(\''+k+'\',Math.round(Math.max('+min+',Math.min('+max+',+this.value))))"></label>'}
 function palette(i){return '<div class="row wrap">'+colors.map((c,j)=>'<button title="'+['Шалфей','Молочный','Дуб','Графит','Кашемир','Голубой','Синий','Терракота','Песочный','Светлый камень','Орех','Белый'][j]+'" class="sw '+((i<0?p.a[sel].color:p.colors[i])===j?'on':'')+'" style="background:'+c+'" onclick="paint('+i+','+j+')"></button>').join('')+'</div>'}
@@ -50,11 +50,11 @@ function paint(i,j){record();if(i<0)p.a[sel].color=j;else p.colors[i]=j;refresh(
 function go(i){if(i===2&&(topView||focusMode||!showWalls)){showWalls=true;focusMode=false;mode(false)}if(i===4&&focusMode){focusMode=false;build()}if(pending){pending=null;build()}tab=i;panel.scrollTop=0;ui()}
 function ui(){$('nav').innerHTML=['Модули','Комната','Отделка','Свойства','Трубы'].map((s,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="go('+i+')">'+icon(['catalog','room','paint','edit','box'][i])+s+'</button>').join('')
 let m=p.a[sel],s=''
-if(!tab)s='<h2>Каталог <small>Мебель · 83</small></h2><button class="wide primary" onclick="cat=6;go(0)">Угловые модули</button><button class="wide" onclick="corners()">Угловые гарнитуры</button><input id="search" type="search" placeholder="Поиск по каталогу" oninput="cards(this.value)"><div class="row wrap chips">'+cats.map((c,i)=>'<button onclick="cat='+i+';go(0)" class="'+(cat===i?'on':'')+'">'+c+'</button>').join('')+'</div><div class="grid" id="cards"></div>'
+if(!tab)s='<h2>Каталог <small>Мебель · '+types.length+'</small></h2><button class="wide primary" onclick="cat=6;go(0)">Угловые модули</button><button class="wide" onclick="corners()">Угловые гарнитуры</button><input id="search" type="search" placeholder="Поиск по каталогу" oninput="cards(this.value)"><div class="row wrap chips">'+cats.map((c,i)=>'<button onclick="cat='+i+';go(0)" class="'+(cat===i?'on':'')+'">'+c+'</button>').join('')+'</div><div class="grid" id="cards"></div>'
 if(tab===1)s=roomPanel()
 if(tab===2)s=finishPanel()+[...cats.slice(0,4),'Столешница'].map((n,i)=>'<h3>'+n+'</h3>'+palette(i)).join('')+'<h3>Ручки</h3><select onchange="record();p.handles=+this.value;refresh()">'+['Без ручек','Чёрные','Латунь','Сталь'].map((n,i)=>'<option '+(p.handles===i?'selected':'')+' value="'+i+'">'+n+'</option>').join('')+'</select>'
-if(tab===3)s=m?'<small>'+cats[types[m.t].c]+'</small><h2>'+types[m.t].n+'</h2>'+(gearProblems(m)?'<p class="danger">Оборудование не подходит по габаритам. Измените размеры или снимите его.</p>':conflict(m)?'<p class="danger">Проверьте пересечение с мебелью, окном или границей комнаты.</p>':'')+'<div class="grid">'+field('w','Ширина, мм',150,3000)+field('d','Глубина, мм',150,2000)+field('h','Высота, мм',250,4000)+field('y','От пола, мм',0,5000)+field('x','Слева, мм',0)+field('z','От стены, мм',0)+'</div><div class="row wrap"><button onclick="change(\'r\',('+m.r+'+1)%4)">Повернуть 90°</button><button onclick="add(0,true)">Копия</button></div><h3>Цвет фасада</h3>'+palette(-1)+'<p><button onclick="paint(-1,-1)">Цвет группы</button></p><button class="danger" onclick="removeItem()">Удалить модуль</button>':'<h2>Свойства</h2><p>Выберите шкаф на сцене или добавьте модуль из каталога.</p>'
-if(tab===4)s=portPanel();if(pending)s=placement();if(tab===3&&m)s=s.replace('<div class="grid">',lightPanel(m)+connectUI(m)+gearProps(m)+details(m)+'<div class="grid">');panel.innerHTML=s;syncTools();if(!tab&&!pending)cards('')}
+if(tab===3)s=m?'<small>'+cats[types[m.t].c]+'</small><h2>'+types[m.t].n+'</h2>'+(gearProblems(m)?'<p class="danger">Оборудование не подходит по габаритам. Измените размеры или снимите его.</p>':conflict(m)?'<p class="danger">Проверьте пересечение с мебелью, окном или границей комнаты.</p>':'')+'<div class="grid">'+field('w','Ширина, мм',150,3000)+field('d','Глубина, мм',150,isCorner(m)?3000:2000)+field('h','Высота, мм',250,4000)+field('y','От пола, мм',0,5000)+field('x','Слева, мм',0)+field('z','От стены, мм',0)+'</div><div class="row wrap"><button onclick="change(\'r\',('+m.r+'+1)%4)">Повернуть 90°</button><button onclick="add(0,true)">Копия</button></div><h3>Цвет фасада</h3>'+palette(-1)+'<p><button onclick="paint(-1,-1)">Цвет группы</button></p><button class="danger" onclick="removeItem()">Удалить модуль</button>':'<h2>Свойства</h2><p>Выберите шкаф на сцене или добавьте модуль из каталога.</p>'
+if(tab===4)s=portPanel();if(pending)s=placement();if(tab===3&&m)s=s.replace('<div class="grid">',lightPanel(m)+connectUI(m)+gearProps(m)+wingFields(m)+details(m)+'<div class="grid">');panel.innerHTML=s;showWings();syncTools();if(!tab&&!pending)cards('')}
 let windowGroup
 function normalizeWindow(){
  const val=(x,d)=>Number.isFinite(x)?Math.round(x):d
@@ -263,7 +263,7 @@ for(let i=1;i<Math.round(h/300);i++)box(0,i*300,f-23,w-42,14,32,silver)
 let side=k==='side',n=side||h>1100?2:1
 for(let i=0;i<n;i++){
 let W=side?w/2:w,H=side||n===1?h:i?h*.65:h*.35,X=side?(i-.5)*W:0,Y=side||n===1?h/2:i?h*.675:h*.175,sign=side&&i?-1:1
-let pivot=group3=new T.Group();a.add(pivot);pivot.position.set(X-sign*W/2,Y,f);pivot.userData.part=i;pivot.userData.front=true
+let pivot=group3=new T.Group();a.add(pivot);pivot.position.set(X-sign*W/2,Y,f);pivot.userData.part=g.moves.length;pivot.userData.front=true
 let xx=sign*W/2
 box(xx,0,-22,W-7,H-8,43,m.color>=0?colors[m.color]:side?'#515960':silver)
 box(xx+sign*(W/2-48),0,17,17,Math.min(500,H*.65),34,dark)
@@ -459,7 +459,7 @@ p.a.forEach((m,i)=>{let g=topView?block(m):furniture(m);if(focusMode&&i!==sel)g.
 function draw(){let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);let {W,D,H}=p,a=topView?0:az,b=topView?Math.PI/2-.00001:el,dx=Math.sin(a)*Math.cos(b),dz=Math.cos(a)*Math.cos(b),u=Math.abs(Math.sin(a)),v=Math.abs(Math.cos(a)),size=Math.max((W*v+D*u+150)*h/w,(W*u+D*v)*Math.sin(b)+H*Math.cos(b)+150)*1.17/zoom
 let focus=focusMode&&p.a[sel];if(focus)size=Math.max((focus.w+focus.d+300)*h/w,focus.h+focus.d*.55+300)*1.25/zoom;cam.top=size/2;cam.bottom=-size/2;cam.left=-size*w/h/2;cam.right=-cam.left;cam.updateProjectionMatrix();let y=topView?0:H*.46;cam.position.set(W/2+dx*20000,y+Math.sin(b)*20000,D/2+dz*20000);cam.lookAt(W/2,y,D/2)
 if(focus){let center=parts[sel].position.clone();center.y+=focus.h/2;let ang=a+focus.r*Math.PI/2+(isCorner(focus)?1.15:0);cam.position.copy(center).add(new T.Vector3(Math.sin(ang)*Math.cos(b),Math.sin(b),Math.cos(ang)*Math.cos(b)).multiplyScalar(20000));cam.lookAt(center)}
-walls.forEach(([g,i])=>g.visible=showWalls&&!focusMode&&!topView&&[dz,-dx,-dz,dx][i]>.025);renderer.render(scene,cam)}
+walls.forEach(([g,i])=>g.visible=showWalls&&!focusMode&&!topView&&[dz,-dx,-dz,dx][i]>.025);renderer.render(scene,cam);showWings()}
 function scale(v){zoom=clamp(zoom*v,.35,5);draw()}
 function fit(){if(focusMode){focusMode=false;build();ui()}az=p.side===3?.52:-.52;el=.49;zoom=1;draw()}
 function mode(v){topView=v;layer.style.display=v?'block':'none';$('#plan').classList.toggle('on',v);$('#three').classList.toggle('on',!v);$('.hint').textContent=v?'Перетащите шкаф для перемещения':'Нажмите на фасад, чтобы открыть';build();ui()}
@@ -604,6 +604,14 @@ cats.push('Угловые')
 for(let [c,label,size,depth,h,y] of [[0,'Тумба',900,600,900,0],[1,'Навесной',650,340,840,1500],[2,'Пенал',1000,600,2340,0],[3,'Антресоль',900,600,330,2340]]){
  for(let open of [false,true])types.push({c,n:label+(open?' · полки':' · 2 двери'),w:size,d:size,h,y,k:'corner',depth,open})
 }
+
+for(let [base,n,w,d,blind,carousel] of [
+ [0,'Тумба · 400 + 800',1000,1400],[0,'Тумба · 800 + 400',1400,1000],
+ [0,'Тумба · карусель',1000,1000,null,true],
+ [0,'Тумба · глухая А',900,1200,0],[0,'Тумба · глухая Б',1200,900,1],
+ [2,'Навесной · глухая А',600,940,0],[2,'Навесной · глухая Б',940,600,1],
+ [6,'Антресоль · неглубокая',740,740]
+])types.push({...types[cornerStart+base],n,w,d,blind,carousel,depth:base===6?340:types[cornerStart+base].depth})
 const isCorner=m=>types[m.t].k==='corner'
 function arm(m){return Math.min(types[m.t].depth,Math.min(m.w,m.d)-100)}
 function footprints(m){
@@ -629,14 +637,24 @@ function cornerModel(m,preview,g,paint,handle,pl,hi){
  panel(w-18,pl,0,18,hi,A-22,paint);panel(0,pl,d-18,A-22,hi,18,paint)
  L(pl,18,wood);L(pl+hi-18,18,wood)
  let count=m.shelves??Math.max(1,Math.floor(hi/330))
- for(let i=1;i<=count;i++)L(pl+hi*i/(count+1)-9,18,wood)
+ if(t.carousel){
+ let x=A/2-w/2,z=A/2-d/2
+ box(x,pl+hi/2,z,32,hi-36,32,'#969fa0',cyl)
+ for(let j=0;j<=count;j++){
+ let y=pl+45+j*(hi-95)/(count+1)
+ box(x,y,z,A-74,18,A-74,wood,cyl)
+ box(x,y+21,z,A-66,A-66,480,'#939d9e',ring).rotation.x=Math.PI/2
+ }
+ }else for(let i=1;i<=count;i++)L(pl+hi*i/(count+1)-9,18,wood)
  if(!t.open)for(let i=0;i<2;i++){
- let pivot=group3=new T.Group();g.add(pivot);let len=(i?d:w)-A-8
+ let len=(i?d:w)-A-8
+ if(t.blind===i){if(i)panel(A-20,pl+3,A+4,19,hi-6,len,paint);else panel(A+4,pl+3,A-20,len,hi-6,19,paint);continue}
+ let pivot=group3=new T.Group();g.add(pivot)
  pivot.position.set((i?A-10:w-4)-w/2,pl+hi/2,(i?d-4:A-10)-d/2)
  pivot.userData.part=i;pivot.userData.front=true;pivot.visible=preview||!bare
  box(i?0:-len/2,0,i?-len/2:0,i?19:len,hi-6,i?len:19,paint)
  if(handle)box(i?24:-len+40,0,i?-len+40:24,i?27:13,Math.min(160,hi*.55),i?13:27,handle)
- let apply=v=>pivot.rotation.y=(i?-1:1)*v*angles[m.hinge??1]*Math.PI/180,value=preview?0:+!!faceState(m)[i]
+ let apply=v=>pivot.rotation.y=(i?-1:1)*v*angles[m.hinge??1]*Math.PI/180,value=preview?0:+!!faceState(m)[g.moves.length]
  apply(value);g.moves.push({name:i?'Боковая дверца':'Фронтальная дверца',kind:'hinge',apply,value})
  }
  group3=g;g.traverse(o=>{if(!o.isMesh)return;if(plain&&!preview)o.material=material('#e2e7e8');let line=new T.LineSegments(edges,plain?pencil:ink);line.raycast=()=>{};o.add(line)})
@@ -654,6 +672,59 @@ function cornerPlan(m,g){
 }
 
 
+
+function resizeWing(m,k,v){
+ const alongX=(k==='w')!==(m.r%2===1),axis=alongX?'x':'z'
+ const reverse=alongX?m.r>=2:m.r===1||m.r===2
+ const limit=reverse?m[axis]+m[k]:(alongX?p.W:p.D)-m[axis]
+ const next=clamp(Math.round(v),arm(m)+150,Math.min(3000,limit))
+ if(reverse)m[axis]+=m[k]-next
+ m[k]=next
+}
+function wingFields(m){
+ if(!isCorner(m))return ''
+ return '<h3>Стороны угла · мм</h3><div class="grid">'+['w','d'].map((k,i)=>'<label>'+wingName(m,i)+'<input type="number" min="150" step="1" value="'+(m[k]-arm(m))+'" onchange="change(&quot;'+k+'&quot;,'+arm(m)+'+Number(this.value))"></label>').join('')+'</div><p>Тяните А или Б на модели. Размеры указаны без угловой части '+arm(m)+' мм, до вычета зазоров.</p>'
+}
+function wingName(m,i){let t=types[m.t];return (t.open?'Полка ':t.blind===i?'Панель ':'Фасад ')+(i?'Б':'А')}
+let resizing=null
+const grips=['w','d'].map((k,i)=>{
+ let b=document.createElement('button')
+ b.style.cssText='position:absolute;z-index:4;display:none;background:#096453;color:white;border:2px solid white;padding:6px 9px;border-radius:20px;box-shadow:0 2px 6px #0004;touch-action:none;user-select:none;transform:translate(-50%,-50%);white-space:nowrap;font:bold 13px Arial'
+ $('#stage').append(b)
+ b.onpointerdown=e=>{
+ if(resizing||drag)return
+ e.preventDefault();e.stopPropagation();b.setPointerCapture(e.pointerId)
+ resizing={k,x:e.clientX,y:e.clientY,axis:b.axis,start:p.a[sel][k],id:e.pointerId}
+ }
+ b.onpointermove=e=>{
+ let a=resizing;if(!a||a.id!==e.pointerId||a.k!==k)return
+ let delta=new T.Vector2(e.clientX-a.x,e.clientY-a.y).dot(a.axis)/a.axis.lengthSq()
+ let m=p.a[sel],v=a.start+10*Math.round(delta/10)
+ if(v===m[k])return
+ if(!a.changed){record();a.changed=true}
+ resizeWing(m,k,v);build()
+ }
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{
+ if(resizing&&resizing.id===e.pointerId){resizing=null;refresh()}
+ }
+ return b
+})
+function showWings(){
+ let m=p.a[sel],g=parts[sel],r=canvas.getBoundingClientRect(),s=$('#stage').getBoundingClientRect()
+ grips.forEach((b,i)=>{
+ if(!m||!isCorner(m)||!g?.visible||pending||tab!==3){b.style.display='none';return}
+ let A=arm(m),k=i?'d':'w'
+ function point(v){
+ let pos=new T.Vector3((i?A:m.w+v)-m.w/2,m.h,(i?m.d+v:A)-m.d/2).applyMatrix4(g.matrixWorld).project(cam)
+ return new T.Vector2((1+pos.x)*r.width/2,(1-pos.y)*r.height/2)
+ }
+ let q=point(0),axis=point(100).sub(q).multiplyScalar(.01)
+ if(axis.length()<.025)axis.set(0,-.15)
+ b.axis=axis;b.style.cursor=Math.abs(axis.x)>Math.abs(axis.y)?'ew-resize':'ns-resize'
+ b.style.display='block';b.style.left=(q.x+r.left-s.left)+'px';b.style.top=(q.y+r.top-s.top+(i?18:-18))+'px'
+ b.textContent=(i?'Б ':'А ')+(m[k]-A)+' мм';b.title=wingName(m,i)+' — потяните для изменения размера'
+ })
+}
 p=p||sample();migrate(p);if(p.side===3)az=.52;refresh();mode(false)
 
 
