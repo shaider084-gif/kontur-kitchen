@@ -1,0 +1,661 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Контур • Конструктор кухни</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px 'Segoe UI',sans-serif;color:#202c33;--g:#146759;--line:#e1e6e8}button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:white;padding:10px 12px;min-width:0}button{cursor:pointer;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:7px}button:hover{background:#edf5f2;border-color:#95b9af}button:disabled{opacity:.35;cursor:default}.primary,.primary:hover{color:white;background:var(--g)}header,nav,.row,.bar,footer{display:flex;align-items:center;gap:8px}header{height:66px;padding:0 20px;border-bottom:1px solid var(--line)}b{font-size:22px;letter-spacing:-.8px;display:flex;align-items:center;gap:9px}svg{width:19px;height:19px;flex-shrink:0}b svg{width:33px;height:35px;color:var(--g)}i{height:26px;border-left:1px solid var(--line);margin:0 10px}.push{margin-left:auto}#name{width:180px;font-weight:600;border-color:transparent;font-size:16px}#name:hover{border-color:var(--line)}main{display:flex;height:calc(100dvh - 66px)}aside{width:324px;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column}nav{padding:10px 12px;border-bottom:1px solid var(--line);gap:3px}nav button{flex:1;flex-direction:column;font-size:13px;border:none;padding:9px 3px}button.on{color:var(--g);background:#e5f2ee;border-color:transparent;font-weight:600}section{overflow:auto;padding:18px;scrollbar-width:thin}h2{font-size:19px;margin:0 0 16px;letter-spacing:-.4px}h3{margin:20px 0 12px;font-size:15px}label,small,p{color:#65717a;font-size:13px}p{line-height:1.55}input,select{width:100%;margin:5px 0 10px}#name{margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{display:block;text-align:left;padding:7px 9px 11px;font-size:14px;position:relative}.card img{width:100%;height:100px;object-fit:contain;display:block}.card small{display:block;margin-top:4px}.card span{position:absolute;right:9px;top:5px;font-size:20px;color:var(--g)}#stage{flex:1;position:relative;min-width:0;background:radial-gradient(#dbe0e2 .85px,transparent 1px) 0 0/19px 19px,#f5f7f8;overflow:hidden}canvas{display:block;touch-action:none;width:100%;height:100%;cursor:grab}.bar{position:absolute;top:18px;left:18px;background:white;border-radius:11px;padding:4px;box-shadow:0 2px 9px #26384114;border:1px solid var(--line);gap:2px}.bar button,header .plain{border:0;padding:9px}.modes{left:auto;right:18px}.zoom{top:auto;bottom:55px;left:auto;right:18px;flex-direction:column}footer{position:absolute;bottom:0;background:white;width:100%;height:36px;border-top:1px solid var(--line);padding:0 16px;color:#586770;font-size:13px}#note{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);background:#193e37;color:white;padding:12px 17px;border-radius:9px;pointer-events:none}#note:empty{display:none}.sw{width:37px;height:37px;border:1px solid #0001}.sw.on{outline:2px solid var(--g);outline-offset:2px}.wrap{flex-wrap:wrap;gap:10px}dialog{border:none;border-radius:16px;width:min(560px,96%);padding:24px;color:inherit}dialog::backdrop{background:#10232d55}table{width:100%;border-collapse:collapse;margin:15px 0}td{padding:8px 2px;border-bottom:1px solid var(--line)}.danger{color:#a03939}#search{padding-left:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23768089' fill='none' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15L21 21'/%3E%3C/svg%3E") 10px center/17px no-repeat}.chips{margin:3px 0 16px;gap:6px}.chips button{font-size:13px;padding:6px 10px;border-radius:16px}#issues{color:#ac4c19}#list{max-height:52vh;overflow:auto}
+@media(max-width:850px){header{padding:0 10px;gap:3px}header span,i,.hint{display:none}aside{width:275px}section{padding:12px}.bar{left:8px;top:8px}.modes,.zoom{right:8px;left:auto}.zoom{top:auto}.bar button{padding:7px}#name{width:135px}}
+@media(max-width:670px){main{flex-direction:column-reverse;height:calc(100dvh - 55px)}header{height:55px}aside{width:100%;height:43%;border-top:1px solid var(--line)}nav{padding:3px}nav button{padding:7px 2px;gap:3px}header button{padding:8px}#name{width:105px}section{padding:11px 16px}.card img{height:74px}footer{height:27px;font-size:12px}.zoom{bottom:32px}.bar button{padding:6px}#note{bottom:32px;width:75%}h2{margin-bottom:6px}.grid{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}}
+[hidden]{display:none!important}.wide{width:100%;margin-bottom:5px;justify-content:space-between}.wide small{color:var(--g)}#tools{top:auto;bottom:48px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:calc(100% - 112px);overflow:auto}#tools button{font-size:13px}#all{background:var(--g);color:white}#return{position:absolute;top:66px;left:15px}#note{bottom:105px}h2 small{float:right;padding:4px 8px;background:#edf2f2;border-radius:8px}#stage{background-color:#f1f4f6}.card{background:linear-gradient(#f7f9fa,white)}.card:hover{background:#edf5f2}
+@media(max-width:950px){#tools{left:9px;transform:none;max-width:calc(100% - 70px);flex-wrap:wrap;bottom:40px}#tools button{font-size:12px;padding:6px}#return{top:48px}}
+@media(max-width:670px){#tools{bottom:29px;flex-wrap:nowrap;overflow-x:auto}#tools button{font-size:12px;padding:7px}#return{top:47px;font-size:12px}aside{height:45%}nav button{flex-direction:row;font-size:12px}nav svg{width:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#tools button{flex:none}@media(max-width:670px){#tools{display:grid!important;grid-template-columns:repeat(3,auto);gap:1px;left:8px;right:57px;max-width:none;bottom:30px}#tools[style*="none"]{display:none!important}#tools button{padding:5px 2px;font-size:12px}#tools button:last-child{grid-column:span 2}#stage canvas{height:calc(100% - 78px);margin-top:14px}#name{width:128px}}
+nav{padding:8px 4px;gap:0}nav button{font-size:12px;padding:8px 2px}.equipment{border:1px solid #d6e5e0;background:#f4faf8;border-radius:10px;padding:12px;margin:9px 0}.equipment p{margin:5px 0}.equipment input{margin-bottom:0}.equipment label{display:block;margin-top:8px}.equipment button{padding:7px 10px}.chips button:nth-child(n+5){background:#ebf3fa;color:#245681}.chips button.on{background:#146759;color:white}.card img{height:112px}.card{overflow-wrap:anywhere}.wide{gap:4px;text-align:left}.wide small{flex-shrink:0}@media(max-width:850px){nav button{font-size:11px}aside{width:294px}}@media(max-width:670px){aside{width:100%}nav button{flex-direction:column;font-size:12px;padding:4px 1px}.card img{height:85px}}
+.wallPicker,.tileOptions{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.wallPicker button{height:33px;padding:0}.chosen{outline:2px solid #146759;outline-offset:2px}.customColor{display:flex;align-items:center;gap:8px;margin:12px 0}.customColor input{margin:0;width:44px;height:28px;padding:1px;cursor:pointer}.tileOptions{grid-template-columns:repeat(2,1fr);gap:10px}.tileOptions button{display:block;font-size:13px;padding:4px 4px 6px}.tileOptions span{display:block;width:100%;height:44px;border-radius:4px;margin-bottom:4px;border:1px solid #0001}.lighting{background:#f1f6f4;border-radius:9px;padding:10px 12px 4px;margin-bottom:12px}.lighting label{color:#254a42;font-weight:600}.lighting input{padding:0;accent-color:#146759}
+</style>
+<header><b><svg viewBox="0 0 34 36" fill="none" stroke="currentColor" stroke-width="3"><path d="M17 2 32 10V26L17 34 2 26V10Z M2 10 17 18 32 10 M17 18V34 M10 14V23L17 27 M24 14V23L17 27"/></svg><span>Контур</span></b><i></i><input id="name" aria-label="Название проекта" maxlength="70"><div class="push"></div><button class="plain" onclick="projects()" title="Проекты" data-i="folder"><span>Проекты</span></button><button onclick="report()" data-i="list" title="Спецификация"><span>Спецификация</span></button><button class="primary" data-i="save" title="Сохранить проект в файл" onclick="save()"><span>Сохранить</span></button></header>
+<main><aside><nav></nav><section></section></aside><div id="stage"><canvas></canvas><div class="bar"><button id="undo" data-i="undo" title="Отменить" onclick="back(0)"></button><button id="redo" data-i="redo" title="Повторить" onclick="back(1)"></button><i></i><button data-i="fit" title="Показать всю кухню" onclick="fit()"></button><button data-i="camera" title="Снимок PNG" onclick="shot()"></button></div><div class="bar modes"><button onclick="mode(true)" id="plan">2D</button><button id="three" onclick="mode(false)" data-i="box">3D</button></div><div class="bar zoom"><button onclick="scale(1.15)" title="Приблизить" data-i="plus"></button><button onclick="scale(1/1.15)" title="Отдалить" data-i="minus"></button></div><button id="return" hidden onclick="viewChange(4)">Вся кухня</button><div id="tools" class="bar"><button id="all">Открыть всё</button><button id="v0" onclick="viewChange(0)">Без фасадов</button><button id="v1" onclick="viewChange(1)">Геометрия</button><button id="v2" onclick="viewChange(2)">Скрыть стены</button><button onclick="viewChange(3)">Спереди</button></div><footer><span id="stats"></span><span id="issues"></span><span class="push hint">Вращение мышью · Колесо для масштаба</span></footer><div id="note"></div></div></main><dialog></dialog><input type="file" id="file" accept=".json" hidden>
+<script src="three.min.js"></script><script>const $=s=>document.querySelector(s),T=THREE,canvas=$('canvas'),panel=$('section'),dlg=$('dialog')
+const paths={folder:'M2 6V4H9L12 7H22V20H2Z M2 10H22',save:'M4 3H17L21 7V21H3V3Z M8 3V9H16V3 M7 21V14H17V21',list:'M8 5H21M8 12H21M8 19H21M3 5H4M3 12H4M3 19H4',undo:'M9 5L3 11L9 17M3 11H14Q21 11 21 19',redo:'M15 5L21 11L15 17M21 11H10Q3 11 3 19',fit:'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15',camera:'M2 7H7L9 4H15L17 7H22V20H2ZM16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13',box:'M12 2L22 7V17L12 22L2 17V7ZM2 7L12 12L22 7M12 12V22',plus:'M4 12H20M12 4V20',minus:'M4 12H20',catalog:'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',room:'M3 3H21V21H14M8 21H3ZM14 21V15M3 10H8',paint:'M3 3H18V10H3ZM18 6H21V13H11V16M9 16H13V22H9Z',edit:'M3 6H9M13 6H21M3 18H14M18 18H21M9 3H13V9H9ZM14 15H18V21H14Z'}
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+document.querySelectorAll('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.i)))
+const cats=['Напольные','Навесные','Пеналы','Антресоли'],types=[],colors=['#788e80','#eeeae2','#c3a17a','#3e494e','#b9b2a7','#9eaebe','#324e62','#854f3e','#d7c6ac','#ece6d8','#635042','#ffffff']
+function group(c,rows){rows.forEach(([n,k,w=600,h=[900,840,2340,330][c],d=[600,340,600,600][c]])=>types.push({n,k,w,h,d,c,y:[0,1500,0,2340][c]}))}
+group(0,[['С дверцей','one',450],['Две дверцы','two',800],['Три ящика','d3'],['Под мойку','sink',800],['Два ящика','d2',800],['Духовка','oven'],['Посудомойка','wash'],['Бутылочница','one',200],['Варочная панель','hob',800],['Стеллаж','open',400],['Четыре ящика','d4'],['Барная стойка','bar',1200,1050,450]])
+group(1,[['С дверцей','one'],['Две дверцы','two',800],['Витрина','glass'],['Вытяжка','hood'],['Открытые полки','open',450],['Подъёмный','d2',800],['Сушка','two',600],['Горизонтальный','one',800,400]])
+group(2,[['Пенал','one'],['Холодильник','fridge'],['С духовкой','tower'],['Стеллаж','open',450],['Двустворчатый','two',800],['Узкий пенал','one',300]])
+group(3,[['С дверцей','one'],['Две дверцы','two',800],['Открытая','open'],['Витрина','glass'],['Узкая','one',400],['Широкая','two',1000]])
+let tab=0,cat=0,sel=-1,p,undo=[],redo=[],topView=false,az=-.52,el=.49,zoom=1,timer
+function item(t,x=0,z=0,r=0,w=types[t].w){let {d,h,y}=types[t];return {t,x,z,r,w,d,h,y,color:-1}}
+function sample(kind=2){let a=[item(21),item(2,600),item(5,1200),item(4,1800,0,0,600),item(3,2400),item(12,600),item(15,1200),item(12,1800),item(13,2400)]
+if(kind>1){a[3].w=300;a[4].x=2100;a[8].w=750;a.push(item(cornerStart,2900,0,3),item(cornerStart+2,3150,0,3),item(6,3200,900,3),item(4,3200,1500,3),item(0,3200,2300,3,600))}
+if(kind)for(let m of a)if(types[m.t].c===1)m.led=1;
+if(kind===3)a.push(item(1,0,600,1),item(2,0,1400,1))
+return {name:['Новая кухня','Прямая кухня','Угловая кухня','П-образная кухня'][kind],W:kind===1?3200:3800,D:3000,H:2750,a:kind?a:[],colors:[0,1,2,1,9],handles:1,window:kind>1,tile:kind?1:0}}
+try{p=JSON.parse(localStorage.kontur3)}catch{}
+const dims=m=>m.r%2?[m.d,m.w]:[m.w,m.d],clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
+function conflict(m){if(gearProblems(m))return true;let [w,d]=dims(m);return m.x<0||m.z<0||m.x+w>p.W||m.z+d>p.D||m.y+m.h>p.H||windowConflict(m,w,d)||p.a.some(b=>{let [u,v]=dims(b);return m!==b&&overlap(m,b)&&m.y<b.y+b.h&&b.y<m.y+m.h})}
+function notify(s){clearTimeout(timer);$('#note').textContent=s;timer=setTimeout(()=>$('#note').textContent='',2900)}
+function record(){undo.push(JSON.stringify(p));if(undo.length>80)undo.shift();redo=[]}
+function back(r){let a=r?redo:undo;if(!a.length)return;(r?undo:redo).push(JSON.stringify(p));p=JSON.parse(a.pop());sel=-1;if(tab===3)tab=0;refresh()}
+function refresh(){normalizeWindow();pending=null;try{localStorage.kontur3=JSON.stringify(p)}catch{notify('Для сохранения скачайте проект')}$('#name').value=p.name;$('#undo').disabled=!undo.length;$('#redo').disabled=!redo.length;$('#stats').textContent=p.W+' × '+p.D+' мм  ·  Модулей '+p.a.length;let n=p.a.filter(conflict).length;$('#issues').textContent=n?'⚠ Проблемы: '+n:'';if(sel<0)focusMode=false;build();ui()}
+$('#name').onchange=e=>{record();p.name=e.target.value.trim()||'Моя кухня';refresh()}
+function heatChoice(i){let id=types[i].heat
+modal(types[i].n,'<p>'+types[i].w+' × '+types[i].h+' × '+types[i].d+' мм</p><div class="row wrap"><button class="primary" onclick="dlg.close();chooseGear('+id+')">Встроить в шкаф</button><button onclick="dlg.close();add('+i+',false,true)">Отдельно на стене</button></div><p>'+advisory+'</p>')}
+function add(t,copy=false,separate=false){if(!separate&&types[copy?p.a[sel].t:t].k==="corner")return pickCorner(copy?p.a[sel].t:t,copy);if(!copy&&!separate&&types[t].heat!=null)return heatChoice(t);let m=copy?{...p.a[sel]}:item(t)
+for(let i=0;i<4;i++){m.r=[0,3,1,2][i];let [w,d]=dims(m);let xs=[0,p.W-w],zs=[0,p.D-d];for(let b of p.a){let [u,v]=dims(b);xs.push(b.x+u,b.x-w);zs.push(b.z+v,b.z-d)}
+for(let z of i===0?[0]:i===3?[p.D-d]:zs)for(let x of i===1?[p.W-w]:i===2?[0]:xs){m.x=x;m.z=z;if(!conflict(m)){record();focusMode=false;panel.scrollTop=0;sel=p.a.push(m)-1;layer.value=level(m);tab=3;refresh();return}}}if(types[m.t].c===4){m.r=0;for(let z=0;z+m.d<=p.D;z+=50)for(let x=0;x+m.w<=p.W;x+=50){m.x=x;m.z=z;if(!conflict(m)){record();sel=p.a.push(m)-1;layer.value=level(m);tab=3;panel.scrollTop=0;refresh();return}}}notify('Нет места у стен. Освободите место или увеличьте комнату.')}
+function change(k,v){record();let m=tab===1?p:p.a[sel];m[k]=v;if(k==="side"||k==="window"&&v)faceWindow();if(m.top!=null)m.offset=Math.trunc(offsetX(m));if(m.t!=null&&isCorner(m)){m.w=Math.max(m.w,types[m.t].depth+150);m.d=Math.max(m.d,types[m.t].depth+150)}if(k==='r'){let [w,d]=dims(m);m.x=clamp(m.x,0,p.W-w);m.z=clamp(m.z,0,p.D-d)}refresh()}
+function removeItem(){if(sel<0)return;record();p.a.splice(sel,1);sel=-1;tab=0;refresh()}
+function field(k,title,min,max=12000){return '<label>'+title+'<input type="number" min="'+min+'" max="'+max+'" value="'+((tab===1?p:p.a[sel])[k]??0)+'" onchange="change(\''+k+'\',Math.round(Math.max('+min+',Math.min('+max+',+this.value))))"></label>'}
+function palette(i){return '<div class="row wrap">'+colors.map((c,j)=>'<button title="'+['Шалфей','Молочный','Дуб','Графит','Кашемир','Голубой','Синий','Терракота','Песочный','Светлый камень','Орех','Белый'][j]+'" class="sw '+((i<0?p.a[sel].color:p.colors[i])===j?'on':'')+'" style="background:'+c+'" onclick="paint('+i+','+j+')"></button>').join('')+'</div>'}
+function paint(i,j){record();if(i<0)p.a[sel].color=j;else p.colors[i]=j;refresh()}
+function go(i){if(i===2&&(topView||focusMode||!showWalls)){showWalls=true;focusMode=false;mode(false)}if(i===4&&focusMode){focusMode=false;build()}if(pending){pending=null;build()}tab=i;panel.scrollTop=0;ui()}
+function ui(){$('nav').innerHTML=['Модули','Комната','Отделка','Свойства','Трубы'].map((s,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="go('+i+')">'+icon(['catalog','room','paint','edit','box'][i])+s+'</button>').join('')
+let m=p.a[sel],s=''
+if(!tab)s='<h2>Каталог <small>Мебель · 83</small></h2><button class="wide primary" onclick="cat=6;go(0)">Угловые модули</button><button class="wide" onclick="corners()">Угловые гарнитуры</button><input id="search" type="search" placeholder="Поиск по каталогу" oninput="cards(this.value)"><div class="row wrap chips">'+cats.map((c,i)=>'<button onclick="cat='+i+';go(0)" class="'+(cat===i?'on':'')+'">'+c+'</button>').join('')+'</div><div class="grid" id="cards"></div>'
+if(tab===1)s=roomPanel()
+if(tab===2)s=finishPanel()+[...cats.slice(0,4),'Столешница'].map((n,i)=>'<h3>'+n+'</h3>'+palette(i)).join('')+'<h3>Ручки</h3><select onchange="record();p.handles=+this.value;refresh()">'+['Без ручек','Чёрные','Латунь','Сталь'].map((n,i)=>'<option '+(p.handles===i?'selected':'')+' value="'+i+'">'+n+'</option>').join('')+'</select>'
+if(tab===3)s=m?'<small>'+cats[types[m.t].c]+'</small><h2>'+types[m.t].n+'</h2>'+(gearProblems(m)?'<p class="danger">Оборудование не подходит по габаритам. Измените размеры или снимите его.</p>':conflict(m)?'<p class="danger">Проверьте пересечение с мебелью, окном или границей комнаты.</p>':'')+'<div class="grid">'+field('w','Ширина, мм',150,3000)+field('d','Глубина, мм',150,2000)+field('h','Высота, мм',250,4000)+field('y','От пола, мм',0,5000)+field('x','Слева, мм',0)+field('z','От стены, мм',0)+'</div><div class="row wrap"><button onclick="change(\'r\',('+m.r+'+1)%4)">Повернуть 90°</button><button onclick="add(0,true)">Копия</button></div><h3>Цвет фасада</h3>'+palette(-1)+'<p><button onclick="paint(-1,-1)">Цвет группы</button></p><button class="danger" onclick="removeItem()">Удалить модуль</button>':'<h2>Свойства</h2><p>Выберите шкаф на сцене или добавьте модуль из каталога.</p>'
+if(tab===4)s=portPanel();if(pending)s=placement();if(tab===3&&m)s=s.replace('<div class="grid">',lightPanel(m)+connectUI(m)+gearProps(m)+details(m)+'<div class="grid">');panel.innerHTML=s;syncTools();if(!tab&&!pending)cards('')}
+let windowGroup
+function normalizeWindow(){
+ const val=(x,d)=>Number.isFinite(x)?Math.round(x):d
+ p.side=clamp(val(p.side,1),0,3)
+ let length=p.side%2?p.D:p.W
+ p.ww=clamp(val(p.ww,Math.min(1500,length-100)),300,length)
+ p.wh=clamp(val(p.wh,1200),300,p.H)
+ p.wx=clamp(val(p.wx,Math.min(1700-p.ww/2,length-p.ww-40)),0,length-p.ww)
+ p.wy=clamp(val(p.wy,1050),0,p.H-p.wh)
+}
+function windowConflict(m,w,d){
+ let start=p.side%2?m.z:m.x,size=p.side%2?d:w
+ return p.window&&[m.z,p.W-m.x-w,p.D-m.z-d,m.x][p.side]<65&&start<p.wx+p.ww&&start+size>p.wx&&m.y<p.wy+p.wh&&m.y+m.h>p.wy
+}
+function framePosition(){
+ let mid=p.wx+p.ww/2
+ windowGroup.position.set([mid,p.W,mid,0][p.side],topView?p.H+100:p.wy+p.wh/2,[0,mid,p.D,mid][p.side])
+ windowGroup.rotation.y=-p.side*Math.PI/2
+}
+function makeWindow(){
+ windowGroup=null
+ if(!p.window||focusMode)return
+ let g=group3=windowGroup=new T.Group()
+ ;(topView?scene:walls[p.side][0]).add(g);framePosition()
+ if(topView){box(0,0,0,p.ww,20,110,'#147e93');box(0,15,0,p.ww-45,12,56,'#b9efff');box(0,26,0,28,8,90,'#147e93')}
+ else{box(0,0,14,p.ww,p.wh,24,'#fcfcfa');for(let j of [-1,1])box(j*p.ww*.24,0,28,p.ww*.44,p.wh-75,10,'#b0d6ed');box(0,-p.wh/2+12,55,p.ww+30,24,120,'#ffffff')}
+ group3=scene
+}
+function faceWindow(){az=[.48,-.62,Math.PI-.48,.62][p.side];el=.39;zoom=1;showWalls=true;focusMode=false}
+function roomPanel(){
+ let L=p.side%2?p.D:p.W
+ return '<h2>Комната</h2><button class="wide on" onclick="change(\'window\',!p.window)">'+(p.window?'Убрать окно':'Добавить окно')+'</button>'+(p.window?'<label>Стена с окном<select onchange="change(\'side\',+this.value)">'+wallNames.map((n,i)=>'<option value="'+i+'" '+(i===p.side?'selected':'')+'>'+n+'</option>').join('')+'</select></label><div class="grid">'+field('wx',p.side%2?'От задней, мм':'От левой, мм',0,L-p.ww)+field('wy','От пола, мм',0,p.H-p.wh)+field('ww','Ширина окна, мм',300,L)+field('wh','Высота окна, мм',300,p.H)+'</div><button class="wide" onclick="faceWindow();mode(false)">Показать окно</button><p>Тяните окно за стекло в 3D или за голубую полосу на плане.</p>':'')+'<h3>Размеры комнаты</h3>'+field('W','Ширина, мм',1500)+field('D','Глубина, мм',1500)+field('H','Высота, мм',2300,6000)+'<h3>Готовые планировки</h3>'+layouts()
+}
+function layouts(){return '<div class="grid">'+['Пустая','Прямая','Угол справа','П-образная','Угол слева'].map((n,i)=>'<button onclick="useLayout('+i+')">'+n+'</button>').join('')+'</div>'}
+function useLayout(i){
+ record();let q=migrate(sample(i===4?2:i))
+ if(i===4){for(let m of q.a){m.x=q.W-m.x-dims(m)[0];m.r=(4-m.r)%4}q.side=3}
+ if(i===4||i===2)q.name=i===4?'Угловая слева':'Угловая справа'
+ p=q;sel=-1;tab=0;panel.scrollTop=0;dlg.close();az=i===4?.52:-.52;el=.49;zoom=1;showWalls=true;bare=plain=focusMode=false;layer.value=0;refresh()
+}
+function corners(){modal('Угловые гарнитуры','<p>Выберите сторону короткого ряда. Новый проект заменит текущий. Изменение можно отменить.</p><div class="grid">'+[4,2].map(i=>'<button style="flex-direction:column" onclick="useLayout('+i+')"><svg style="width:100%;height:90px;transform:scaleX('+(i===4?-1:1)+')" viewBox="0 0 160 110"><path d="M10 10H150V100H124V36H10Z" fill="#70998c"/><path d="M36 10V36M66 10V36M96 10V36M124 10V36M124 66H150" stroke="white" stroke-width="2"/></svg>Угол '+(i===4?'слева':'справа')+'</button>').join('')+'</div>')}
+function glassPoint(e){
+ let ground=pointer(e)
+ if(topView)return ground
+ let n=p.side%2?new T.Vector3(1,0,0):new T.Vector3(0,0,1)
+ return ray.ray.intersectPlane(new T.Plane(n,-[0,p.W,p.D,0][p.side]),new T.Vector3())
+}
+function moveGlass(e){
+ let v=glassPoint(e);if(!v)return
+ if(!drag.moved){record();drag.moved=true}
+ let delta=v.sub(drag.origin)
+ p.wx=Math.round((drag.left+(p.side%2?delta.z:delta.x))/5)*5
+ if(!topView)p.wy=Math.round((drag.bottom+delta.y)/5)*5
+ normalizeWindow();framePosition();draw()
+}
+
+
+
+const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true}),cam=new T.OrthographicCamera(-1,1,1,-1,1,50000),cube=new T.BoxGeometry(),mats={},cache={}
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.setPixelRatio(Math.min(2,devicePixelRatio))
+let scene,group3,parts=[],walls=[],helper
+function texture(floor){let c=document.createElement('canvas');c.width=c.height=1024;let ctx=c.getContext('2d');ctx.fillStyle=floor?'#dfccb2':'#cfa77e';ctx.fillRect(0,0,1024,1024)
+for(let i=0;i<16;i++){let x=i*64;if(floor){ctx.fillStyle='rgba(95,65,41,'+Math.random()*.1+')';ctx.fillRect(x,0,64,1024);ctx.fillStyle='#aa957c';ctx.fillRect(x,0,1.3,1024);ctx.fillRect(x,Math.random()*1024,64,1.3)}
+for(let j=0;j<240;j++){ctx.fillStyle=Math.random()>.5?'#77421d14':'#fff8dd29';ctx.fillRect(x+Math.random()*64,Math.random()*1024,Math.random()*2,Math.random()*360)}}
+let map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;return new T.MeshLambertMaterial({map})}
+mats.wood=texture(false);mats.floor=texture(true)
+function material(c){if(c===colors[2])c='wood';return mats[c]??=new T.MeshLambertMaterial({color:c})}
+function box(x,y,z,w,h,d,c,geo=cube){let obj=new T.Mesh(geo,material(c));obj.receiveShadow=true;obj.position.set(x,y,z);obj.scale.set(w,h,d);group3.add(obj);return obj}
+let cyl=new T.CylinderGeometry(.5,.5,1,24),ring=new T.TorusGeometry(.48,.012,6,40),arc=new T.TorusGeometry(1,.11,10,30,Math.PI)
+function sunShadows(s){
+let l=s.children.find(o=>o.isDirectionalLight),span=Math.max(p.W,p.D,p.H)*.84
+l.position.set(p.W/2-4000,8000,p.D/2+5000);l.target.position.set(p.W/2,0,p.D/2);s.add(l.target)
+l.castShadow=true;Object.assign(l.shadow.camera,{left:-span,right:span,top:span,bottom:-span,near:1,far:30000});l.shadow.camera.updateProjectionMatrix();l.shadow.mapSize.set(1536,1536);l.shadow.bias=-.0002;l.shadow.normalBias=3;l.shadow.radius=4
+}
+function lit(){let s=new T.Scene();s.add(new T.HemisphereLight(0xfffdfa,0xe3e1dc,1.82));let l=new T.DirectionalLight(0xfffaf2,1.95);l.position.set(-4,8,5);s.add(l);let b=new T.DirectionalLight(0xe4efff,.46);b.position.set(6,2,-3);s.add(b);return s}
+group(0,[['Карго с корзинами','cargo',300],['Сортировка отходов','bins',600],['Ящик и дверцы','mix',800],['Винная секция','wine',400],['Под мойку узкий','sink',500],['Пять ящиков','d5',450],['Узкая посудомойка','wash',450],['Двойное карго','cargo',450],['Открытая ниша','open',600,450],['Тумба острова','d3',1000,900,800]])
+group(1,[['С подъёмником','lift',800,480],['Две витрины','glasses',900],['Ниша для СВЧ','micro',600],['Решётчатый','slat',600],['Винная полка','wine',450],['Шкаф с нишей','niche',600],['Шкаф над вытяжкой','lift',600,360],['Сушилка для посуды','dry',800]])
+group(2,[['Пенал-карго','cargo',400],['Пенал с ящиками','mix',600],['Винная колонна','wine',450],['Стеклянный пенал','glass',500],['Пенал с СВЧ','micro',600],['Хозяйственный','utility',600]])
+group(3,[['С подъёмником','lift',800],['С решёткой','slat',600],['Двойная витрина','glasses',900],['Винный модуль','wine',600]])
+types[17].k='lifts';types[18].k='dry';types[19].k='lift';types[7].k='cargo'
+const edges=new T.EdgesGeometry(cube),ink=new T.LineBasicMaterial({color:0x303b40,transparent:true,opacity:.22}),pencil=new T.LineBasicMaterial({color:0x37484e,transparent:true,opacity:.55})
+let bare=false,plain=false,showWalls=true,focusMode=false
+const opened=new WeakMap(),metalGrey='#a8afb1',faceState=m=>{if(!opened.has(m))opened.set(m,[]);return opened.get(m)}
+const handleNames=['Без ручки','Чёрная скоба','Латунная скоба','Стальная скоба','Кнопка','Профиль'],slides=['Полное выдвижение','Частичное выдвижение','Скрытые направляющие'],angles=[95,110,155]
+const gear=[
+['Мойка стальная',500,440,'sink'],['Мойка графит',410,410,'sink'],['Две чаши',740,440,'sink'],['Мойка компакт',360,360,'sink'],
+['Варочная панель',580,510,'hob'],['Домино',290,510,'hob'],['Газовая панель',580,510,'gas'],['Индукция XL',760,510,'hob'],
+['Духовой шкаф',595,540,'oven'],['Посудомойка',595,540,'wash'],['Узкая ПММ',445,540,'wash'],['Микроволновка',560,310,'micro'],['Вытяжка',590,300,'hood'],['Встраиваемый холодильник',560,540,'fridge']]
+const slot=id=>id<8?'top':'insert',gearName=id=>gear[id]?.[0]||'',isSink=id=>gear[id]?.[3]==='sink'
+let pending=null
+const old={3:[0],5:[4,8],6:[null,9],8:[4],15:[null,12],21:[null,13],22:[null,8],36:[3],38:[null,10],44:[null,11],54:[null,11]}
+function migrate(q){if(q.format!==3){for(let m of q.a){let [top,insert]=old[m.t]||[];if(top!=null)m.top=top;if(insert!=null)m.insert=insert}q.format=3}return q}
+for(let [i,n,k] of [[3,'Тумба под мойку','sink'],[5,'Ниша под духовку','empty'],[6,'Ниша для ПММ','empty'],[8,'Тумба под панель','d3'],[15,'Шкаф под вытяжку','lift'],[21,'Под холодильник','open'],[22,'Под духовой шкаф','niche'],[36,'Под мойку узкая','sink'],[38,'Узкая ниша','empty'],[44,'Ниша для СВЧ','niche'],[54,'Пенал под СВЧ','niche']])Object.assign(types[i],{n,k})
+group(0,[['Тумба с полками','one',600],['Ящики 1–1–2','d3a'],['Ящики 1–2–2','d3b'],['Один ящик','single'],['Угол слева','blindL',1000],['Угол справа','blindR',1000],['Скрытые ящики','inner',800]])
+group(1,[['Две секции','divided',800],['Ячейки','cells',900],['Угол слева','blindL',900],['Угол справа','blindR',900]])
+group(2,[['Пенал с корзинами','inner',600],['Стеллаж с ячейками','cells',800]])
+group(3,[['Угол слева','blindL',900],['Угол справа','blindR',900]])
+cats.push('Техника','Мойки')
+group(4,[['Холодильник','cold',600,2000,650],['Side-by-Side','side',910,1850,710],['Мини-холодильник','cold',550,830,580],['Стиральная машина','laundry',600,850,590],['Отдельная плита','stove',600,900,600]])
+for(let t of types)if(t.c===4)t.y=0
+function effective(m){let k=types[m.t].k;if(m.insert!=null){let a=gear[m.insert][3];return a==='oven'&&types[m.t].c===2?'tower':a}
+if(isSink(m.top))return m.w<570?'one':'sink'
+return k==='cold'?'fridge':k==='stove'?'oven':k}
+function fits(m,id){if(isCorner(m))return false;
+let [name,w,d,k]=gear[id],c=types[m.t].c
+if(m.w<w||m.d<d)return false;if(id>=14)return (c===1||c===2)&&m.h>=gear[id][4]&&m.w>=w+40&&m.d>=d+35
+if(id<8)return m.insert!==9&&m.insert!==10&&c===0&&(!isSink(id)||m.insert==null)&&!['bar','wine'].includes(types[m.t].k)
+if(isSink(m.top))return false
+return k==='hood'?c===1:k==='fridge'?c===2&&m.h>=1700:k==='wash'?c===0&&m.h>=810&&m.top==null:k==='oven'?(c===0||c===2)&&m.h>=760:c<3&&m.h>=410
+}
+function gearProblems(m){return ['top','insert'].some(k=>m[k]!=null&&!fits(m,m[k]))}
+function chooseGear(id,from=-1){focusMode=false;pending={id,from};if(topView)layer.value=id===12||id>=14?'1':'0';tab=0;panel.scrollTop=0;build();ui()}
+function cancelGear(){pending=null;build();ui()}
+function install(i){
+if(!pending||!p.a[i])return
+let {id,from}=pending,m=p.a[i],key=slot(id)
+if(!fits(m,id)){notify('Не подходит размер или тип модуля. Выберите подсвеченный шкаф.');return}
+if(isSink(id)&&m[key]==null&&/^d|mix|cargo|bins|inner|single/.test(types[m.t].k)){modal('Освободить место для чаши?','<p>Пока мойка установлена, вместо выдвижного наполнения будут дверцы. После снятия мойки вернётся исходный модуль.</p><button class="primary" onclick="dlg.close();commitGear('+i+')">Установить мойку</button>');return}
+if(m[key]!=null&&m[key]!==id){modal('Заменить оборудование?','<p>'+gearName(m[key])+' будет заменено на «'+gearName(id)+'».</p><button class="primary" onclick="dlg.close();commitGear('+i+')">Заменить</button>');return}
+commitGear(i)}
+function commitGear(i){let {id,from}=pending,key=slot(id);record();if(from>=0&&p.a[from]){delete p.a[from][key];opened.delete(p.a[from]);if(key==='top')delete p.a[from].offset}
+let m=p.a[i];if(key==='insert'){delete m.exposed;if(outletType(m)!==(id>=14?1:id===12?0:-1)){delete m.port;delete m.bend}}if(from>=0&&id>=14&&types[p.a[from].t].heat!=null){m.port=p.a[from].port;m.bend=p.a[from].bend;p.a.splice(from,1);if(from<i)i--}else if(from>=0&&key==='insert'){m.port=p.a[from].port;m.bend=p.a[from].bend;delete p.a[from].port;delete p.a[from].bend}m[key]=id;if(key==='top')m.offset=0;opened.delete(m);pending=null;sel=i;tab=3;panel.scrollTop=0;refresh();notify(gearName(id)+' · установлено')}
+function detach(key){record();let m=p.a[sel];delete m[key];if(key==='insert'){delete m.port;delete m.exposed}if(key==='top')delete m.offset;opened.delete(m);refresh()}
+function gearProps(m){if(isCorner(m))return "" ;
+if(types[m.t].c>=3)return ''
+let s='<h3>Оборудование</h3>'
+for(let key of ['top','insert']){let id=m[key];if(id==null)continue
+let limit=Math.max(0,Math.floor((m.w-gear[id][1])/2))
+s+='<div class="equipment"><strong>'+gearName(id)+'</strong><p>'+gear[id][1]+' × '+gear[id][2]+' мм</p><div class="row"><button onclick="chooseGear('+id+',sel)">Перенести</button><button onclick="detach(\''+key+'\')">Снять</button></div>'+(key==='top'&&limit?field('offset','Сдвиг от центра, мм',-limit,limit):'')+'</div>'}
+return s+'<div class="row wrap chips">'+(types[m.t].c===0?'<button onclick="cat=5;go(0)">+ Мойка</button>':'')+'<button onclick="cat=4;go(0)">+ Техника</button></div>'}
+function placement(){let id=pending.id,g=gear[id],idx=p.a.map((m,i)=>i).filter(i=>fits(p.a[i],id)&&i!==pending.from)
+if(idx.includes(sel))idx=[sel,...idx.filter(i=>i!==sel)]
+return '<h2>'+g[0]+'</h2><p>'+g[1]+' × '+g[2]+' мм · '+(id<8?'На столешницу':'Встраивание')+'</p><button class="wide" onclick="cancelGear()">Отменить установку</button><p>'+(idx.length?'Нажмите на подсвеченный шкаф или выберите его ниже.': 'Подходящего шкафа пока нет. Проверьте ширину, глубину и свободное место.')+'</p>'+idx.map(i=>'<button class="wide '+(i===sel?'on':'')+'" onclick="install('+i+')">'+(i===sel?'Выбран · ':'')+'№ '+(i+1)+' · '+types[p.a[i].t].n+'<small>'+p.a[i].w+' мм</small></button>').join('')+'<button class="wide" onclick="pending=null;cat='+(id===12?1:id===13?2:0)+';go(0);build()">Добавить мебель</button>'}
+function cards(q){
+const match=(n,c)=>q?(n+' '+cats[c]).toLowerCase().includes(q.toLowerCase()):c===cat
+let list=types.map((t,i)=>(t.k==="corner"?cat===6&&!q||q&&("угловые угловая угловой угол г-образный "+t.n).toLowerCase().includes(q.toLowerCase()):match(t.n,t.c))?'<button class="card" onclick="add('+i+')"><span>+</span><img alt="" src="'+thumb(i)+'">'+t.n+'<small>'+t.w+' × '+t.h+' × '+t.d+'</small></button>':'')
+let equipment=gear.map(([n,w,d],i)=>i<14&&match(n,i<4?5:4)?'<button class="card" onclick="chooseGear('+i+')"><span>+</span><img alt="" src="'+gearThumb(i)+'">'+n+'<small>'+w+' × '+d+' мм</small></button>':'')
+if(cat===6&&!q)list.push(...types.map((t,i)=>t.k.startsWith('blind')?'<button class="card" onclick="add('+i+')"><img alt="" src="'+thumb(i)+'">'+cats[t.c]+' · '+t.n+'<small>Глухой угол</small></button>':''))
+if(cat===4&&!q)list=[list[75],equipment[4],list[80],...list.slice(81),...list.slice(76,80),...equipment.slice(5,14)]
+else list.push(...equipment)
+$('#cards').innerHTML=list.join('')||'<p>Ничего не найдено</p>'
+}
+function counter(m,finish){
+let {w,d,h,top}=m;let g=gear[top],x=offsetX(m)
+if(!isSink(top)||!g||g[1]>w||g[2]>d){box(0,h-19,9,w,38,d+18,finish);return}
+let W=g[1]-28,D=g[2]-28
+for(let j of [-1,1]){let width=(w-W)/2-j*x
+if(width>0)box(j*(w-width)/2,h-19,9,width,38,d+18,finish)
+let depth=(d+18-D)/2+j*(9-29)
+box(x,h-19,29+j*(D+depth)/2,W,38,depth,finish)}
+}
+function offsetX(m){let l=Math.max(0,(m.w-(gear[m.top]?.[1]||0))/2);return clamp(m.offset||0,-l,l)}
+function surface(id,h,x=0){
+let [name,w,d,k]=gear[id],steel='#abb6bc',dark='#20282b',rim=id===1?dark:steel
+let start=group3.children.length
+if(k==='sink'){
+let n=id===2?2:1,W=w/n
+for(let i=0;i<n;i++){
+let X=x+(i-(n-1)/2)*W
+for(let j of [-1,1]){
+box(X+j*(W/2-9),h+4,29,18,8,d,rim);box(X,h+4,29+j*(d/2-9),W-32,8,18,rim)
+box(X+j*(W/2-18),h-86,29,8,178,d-32,rim);box(X,h-86,29+j*(d/2-18),W-34,178,8,rim)}
+box(X,h-174,29,W-29,9,d-29,id===1?'#434b50':'#838f95')
+box(X,h-167,4,83,8,83,steel,cyl);box(X,h-162,4,54,6,54,dark,cyl)
+box(X,h-237,4,49,126,49,steel,cyl)}
+let z=8-d/2
+box(x,h+16,z,55,32,55,dark,cyl);box(x,h+120,z,27,240,27,dark,cyl);box(x,h+240,z+88,88,88,108,dark,arc).rotation.y=1.57;box(x,h+209,z+176,29,64,29,dark,cyl);box(x+27,h+56,z,12,95,12,steel,cyl)
+}else{
+box(x,h+5,4,w,10,d,'#141a20')
+for(let j of w<320?[0]:[-1,1])for(let s of [-1,1]){
+let X=x+j*w*.24,Z=s*d*.215-12,r=s===j?201:165
+if(k==='gas'){box(X,h+20,Z,110,24,110,'#51575b',cyl);box(X,h+36,Z,89,12,89,dark,cyl)
+for(let a of [-1,1]){box(X+a*78,h+43,Z,45,19,10,steel);box(X,h+43,Z+a*78,10,19,45,steel)}}
+else{box(X,h+11,Z,r,r,50,'#89969c',ring).rotation.x=1.57;box(X,h+12,Z,22,1,2,steel);box(X,h+12,Z,2,1,22,steel)}}
+for(let j=-3;j<=3;j++)box(x+j*25,h+12,d/2-28,10,2,3,j===0?'#e46855':steel)}
+for(let o of group3.children.slice(start))o.userData.slot='top'
+}
+function gearThumb(id){
+let key='equip'+id;if(cache[key])return cache[key]
+let s=lit(),[n,w,d,k]=gear[id],g=group3=new T.Group(),h=0
+if(id<8)surface(id,0)
+else if(id>=14){h=gear[id][4];heater(id,0,0,0)}
+else{let t=[5,6,38,44,15,21][id-8],m=item(t);m.insert=id;h=m.h;g=furniture(m,true)}
+s.add(g);let l=Math.max(w+d*.32,h+d*.4)*.68,c=new T.OrthographicCamera(-l,l,l,-l,1,16000)
+c.position.set(1700,h/2+(id<8?4500:1200),4200);c.lookAt(0,h/2,0);renderer.setSize(170,170,false);renderer.render(s,c);cache[key]=canvas.toDataURL();draw();return cache[key]}
+function heater(id,x,y,z){
+let [name,w,d,k,h]=gear[id],dark='#28383f',white='#f3f5f3'
+box(x,y+h/2,z,w,h,d,white)
+box(x,y+h*.22,z+d/2+3,w*.86,h*.19,9,'#d9dfe1')
+box(x,y+h*.23,z+d/2+10,w*.32,h*.096,12,dark)
+for(let j of [-1,1]){box(x+j*w*.28,y+h*.23,z+d/2+15,42,19,42,'#838e93',cyl).rotation.x=1.57
+box(x+j*w*.22,y-24,z,24,50,24,'#b59765',cyl)}
+for(let i=0;i<5;i++)box(x+(i-2)*9,y+h*.23,z+d/2+18,5,12,3,'#81cecd')
+for(let i=0;i<6;i++)box(x,y+h*.76+i*10,z+d/2+1,w*.6,4,3,'#a5acaa')
+box(x,y+h+16,z,107,32,107,'#979da1',cyl)
+}
+function loose(m,a,preview){
+let {w,h,d,t}=m,k=types[t].k,f=d/2,dark='#273136',silver='#aeb8bf'
+if(types[t].heat!=null){let id=types[t].heat;heater(id,0,0,0);a.scale.set(w/gear[id][1],h/gear[id][4],d/gear[id][2]);return a}
+if(k==='extract'){box(0,40,0,w,80,d,silver);box(0,h/2,0,240,h,140,silver);box(0,50,f,w,40,9,dark);return a}
+if(k==='laundry'){box(0,h/2,0,w,h,d,'#e4e6e5');for(let [r,c,z] of [[420,silver,10],[380,dark,21],[296,'#425661',33]])box(0,h*.45,f+z,r,28,r,c,cyl).rotation.x=1.57
+box(110,h-90,f+4,220,84,12,dark);box(-60,h-90,f+13,76,30,76,silver,cyl).rotation.x=1.57;return a}
+box(0,h/2,-22,w,h,d-46,'#667379')
+box(0,h/2,f-46,w-24,h-25,12,'#eef2ee')
+for(let i=1;i<Math.round(h/300);i++)box(0,i*300,f-23,w-42,14,32,silver)
+let side=k==='side',n=side||h>1100?2:1
+for(let i=0;i<n;i++){
+let W=side?w/2:w,H=side||n===1?h:i?h*.65:h*.35,X=side?(i-.5)*W:0,Y=side||n===1?h/2:i?h*.675:h*.175,sign=side&&i?-1:1
+let pivot=group3=new T.Group();a.add(pivot);pivot.position.set(X-sign*W/2,Y,f);pivot.userData.part=i;pivot.userData.front=true
+let xx=sign*W/2
+box(xx,0,-22,W-7,H-8,43,m.color>=0?colors[m.color]:side?'#515960':silver)
+box(xx+sign*(W/2-48),0,17,17,Math.min(500,H*.65),34,dark)
+if(i===n-1){box(xx,H*.21,3,118,125,8,dark);for(let j=0;j<3;j++)box(xx,H*.21+26-j*21,8,45,5,4,'#9cccd4')}
+let apply=v=>pivot.rotation.y=-sign*v*1.65,value=faceState(m)[i]?1:0;apply(value);pivot.visible=preview||!bare;a.moves.push({name:side?i?'Правая дверь':'Левая дверь':i||n===1?'Холодильник':'Морозильник',kind:'cold',apply,value})}
+group3=a;return a}
+gear.push(['Колонка S',310,210,'heat',540],['Колонка M',370,240,'heat',650],['Колонка L',420,280,'heat',740],['Настенный котёл',460,340,'heat',780])
+group(4,[['Настенная вытяжка','extract',600,650,450]])
+types[80].y=1550
+for(let id=14;id<gear.length;id++){let [n,w,d,k,h]=gear[id];types.push({n,w,d,h,k:'heater',heat:id,c:4,y:1350})}
+const portNames=['Вытяжной канал','Дымоход'],wallNames=['Задняя','Правая','Передняя','Левая']
+function heatId(m){return types[m.t].heat??(m.insert>=14?m.insert:null)}
+function outletType(m){return heatId(m)!=null?1:types[m.t].k==='extract'||m.insert===12?0:-1}
+function ports(){return p.ports??=[]}
+const advisory='Только эскиз. Газовые приборы нельзя выводить в вентиляцию. Возможность закрытия фасадом, зазоры и дымоход проверяет специалист по паспорту модели.'
+function portPanel(){return '<h2>Каналы и трубы</h2><p>'+advisory+'</p><div class="row wrap"><button onclick="newPort(0)">+ Вытяжной канал</button><button onclick="newPort(1)">+ Дымоход</button></div>'+ports().map((o,i)=>'<h3>'+portNames[o.kind]+' № '+(i+1)+'</h3><label>Стена<select onchange="editPort('+i+',0,+this.value)">'+wallNames.map((x,j)=>'<option value="'+j+'" '+(o.wall===j?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'+['По стене, мм','От пола, мм','Диаметр, мм'].map((x,j)=>'<label>'+x+'<input type="number" value="'+o[['pos','y','dia'][j]]+'" onchange="editPort('+i+','+(j+1)+',+this.value)"></label>').join('')+'<button onclick="removePort('+i+')">Удалить отверстие</button>').join('')+'<h3>Подключение</h3><p>Выберите котёл, колонку или вытяжку на сцене и укажите канал в свойствах. Размеры по умолчанию условные.</p><button onclick="cat=4;go(0)">Выбрать технику</button>'}
+function newPort(kind,m=null){record();let id=ports().reduce((n,o)=>Math.max(n,o.id),0)+1,wall=m?[0,3,2,1][m.r]:0
+ports().push({id,kind,wall,pos:Math.round((wall%2?p.D:p.W)*.65),y:p.H-210,dia:140})
+if(m)m.port=id;refresh()}
+function editPort(i,j,v){record();let o=ports()[i],key=['wall','pos','y','dia'][j];o[key]=Math.round(v);o.dia=clamp(o.dia,50,500);o.pos=clamp(o.pos,o.dia/2,(o.wall%2?p.D:p.W)-o.dia/2);o.y=clamp(o.y,o.dia/2,p.H-o.dia/2);refresh()}
+function removePort(i){record();let id=ports().splice(i,1)[0].id;p.a.forEach(m=>{if(m.port===id)delete m.port});refresh()}
+function connectUI(m){let k=outletType(m);if(k<0)return ''
+let s='<h3>'+portNames[k]+'</h3><select aria-label="Подключение" onchange="change(\'port\',+this.value)"><option value="0">Без трубы</option>'+ports().map((o,i)=>o.kind!==k?'':'<option value="'+o.id+'" '+(m.port===o.id?'selected':'')+'>'+portNames[k]+' № '+(i+1)+' · '+wallNames[o.wall]+'</option>').join('')+'</select><button class="wide" onclick="newPort('+k+',p.a[sel])">Добавить отверстие и трубу</button><button class="wide" onclick="go(4)">Настроить отверстия</button>'
+if(m.port)s+='<label>Высота изгиба, мм<input type="number" value="'+(m.bend||p.H-150)+'" onchange="change(\'bend\',Math.max(100,Math.min(p.H,Math.round(+this.value))))"></label>'
+if(k===1)s+=(types[m.t].heat!=null?'<button class="wide" onclick="chooseGear('+heatId(m)+',sel)">Спрятать в шкаф</button>':'<button class="wide" onclick="change(\'exposed\','+(m.exposed?0:1)+')">'+(m.exposed?'Вернуть фасад':'Скрыть фасад')+'</button>')+'<p>'+advisory+'</p>'
+return s}
+const joint=new T.SphereGeometry(.5,20,12)
+function plumbing(){
+if(focusMode)return
+group3=scene
+for(let o of ports()){
+let v=new T.Vector3(...[[o.pos,o.y,0],[p.W,o.y,o.pos],[o.pos,o.y,p.D],[0,o.y,o.pos]][o.wall]),color=o.kind?'#a56b43':'#517c93'
+function pipe(a,b,d,c,geo=cyl){let dir=b.clone().sub(a),center=a.clone().lerp(b,.5);if(dir.length()<.1)return
+let obj=box(...center.toArray(),d,dir.length(),d,c,geo);obj.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize())}
+let normal=new T.Vector3(...[[0,0,1],[-1,0,0],[0,0,-1],[1,0,0]][o.wall])
+pipe(v,v.clone().addScaledVector(normal,22),o.dia+34,color);pipe(v.clone().addScaledVector(normal,-3),v.clone().addScaledVector(normal,25),o.dia,'#20272b')
+for(let m of p.a){if(m.port!==o.id||outletType(m)!==o.kind)continue
+let [w,d]=dims(m),heat=heatId(m),y=m.y+m.h
+if(heat!=null&&m.insert>=14)y=m.y+(m.h+gear[heat][4])/2
+let a=new T.Vector3(m.x+w/2,y,m.z+d/2),h=m.bend||p.H-150,b=a.clone();b.y=h
+let end=v.clone().addScaledVector(normal,Math.max(o.dia,100)),c=end.clone();c.y=h
+let mid=b.clone();if(o.wall%2)mid.z=c.z;else mid.x=c.x
+let points=[a,b,mid,c,end,v]
+for(let i=1;i<points.length;i++){pipe(points[i-1],points[i],o.dia,'#a8b1b8');if(i<5)box(...points[i].toArray(),o.dia+2,o.dia+2,o.dia+2,color,joint)}
+}}
+}
+
+function furniture(m,preview=false){
+const {w,d,h,t}=m,{c}=types[t],k=effective(m),a=group3=new T.Group(),base=c===0,pl=base||c===2?Math.min(105,h*.12):0,hi=h-pl-(base?38:0),f=d/2,paint=preview?['#a2b3a5','#eee9df','wood','#ddd6c9'][c]:colors[m.color<0?p.colors[c]:m.color],black='#21272a',metal=metalGrey,hw=preview?1:m.handle??p.handles,handle=[null,black,'#b7945c',metal,black,black][hw],inside='#e1d9cb',back='#bcb4a7',drawer=/^d\d/.test(k)||k==='hob',rail=m.rail||0
+a.moves=[];if(isCorner(m))return cornerModel(m,preview,a,paint,handle,pl,hi)
+if(c===4&&k!=='oven')return loose(m,a,preview)
+if(base)counter(m,preview?'wood':colors[p.colors[4]])
+if(k==='bar'){for(let x of [-1,1])box(x*(w/2-35),(h-38)/2,0,40,h-38,d,paint);return a}
+if(pl){if(preview){for(let x of [-1,1])for(let z of [-1,1])box(x*(w/2-52),pl/2,z*(d/2-65),42,pl,42,black,cyl)}else box(0,pl/2,-28,w-5,pl,d-65,'#42443f')}
+box(0,pl+hi/2,-f+7,w-4,hi-3,13,back)
+for(let sign of [-1,1])box(sign*(w/2-11),pl+hi/2,-11,18,hi-3,d-22,paint)
+function shelf(y){box(0,y,-12,w-39,17,d-36,inside)}
+if(k!=="heat")shelf(pl+9);if(!isSink(m.top)&&k!=="heat")shelf(pl+hi-10)
+function move(name,kind,x,y,sign,make){
+let start=a.children.length;make()
+let pivot=new T.Group(),id=a.moves.length
+pivot.position.set(x,y,f);pivot.userData.part=id
+for(let child of a.children.slice(start)){child.position.sub(pivot.position);pivot.add(child)}
+a.add(pivot)
+let face=pivot.children[0]
+if(kind==='slide'){for(let ch of pivot.children)if(ch.position.z>=-21)ch.userData.front=true}
+else pivot.userData.front=true
+let apply=v=>{if(kind==='slide')pivot.position.z=f+v*d*(rail===1?.54:.83)
+else if(kind==='hinge')pivot.rotation.y=-sign*v*angles[m.hinge??1]*Math.PI/180
+else pivot.rotation.x=(kind==='drop'?1:-1)*v*(kind==='drop'?1.48:m.lift?1.82:1.4)}
+let value=!preview&&faceState(m)[id]?1:0;apply(value);a.moves.push({name,apply,value,kind})
+}
+function front(x,y,W,H,side=0,style='solid'){
+if(style==='glass'||style==='slat'){
+for(let s of [-1,1]){box(x+s*(W/2-22),y,f-10,36,H-7,20,paint);box(x,y+s*(H/2-22),f-10,W-78,36,20,paint)}
+if(style==='glass'){let pane=box(x,y,f-9,W-78,H-78,6,'#759296');pane.material.transparent=true;pane.material.opacity=.35}
+else for(let j=60;j<W-40;j+=30)box(x-W/2+j,y,f-10,14,H-78,16,paint)
+}else box(x,y,f-9,W-7,H-8,20,paint)
+if(handle){let vertical=!!side||W<280,xx=x+(side?side*(W/2-43):0),yy=y+(vertical?0:(c===1||c===3?-1:1)*(H/2-46))
+if(hw===4)box(xx,yy,f+18,32,28,32,handle,cyl).rotation.x=1.57
+else if(hw===5)box(x,y+(c===1||c===3?-1:1)*(H/2-11),f+8,W-10,14,17,handle)
+else box(xx,yy,f+14,vertical?13:Math.min(180,W*.6),vertical?Math.min(160,H*.6):13,27,handle)}
+}
+function swing(x,y,W,H,sign=1,name='Дверца',style='solid'){
+let sx=x-sign*(W/2-6)
+for(let j of [-1,1])box(sx+sign*28,y+j*H*.34,f-57,26,38,70,metal)
+move(name,'hinge',sx,y,sign,()=>{front(x,y,W,H,sign,style);for(let j of [-1,1])box(sx+sign*24,y+j*H*.34,f-25,42,37,12,metal)})}
+function pair(y,H,style){for(let j of [-1,1])swing(j*w/4,y,w/2,H,-j,j<0?'Левая дверца':'Правая дверца',style)}
+function tray(y,H,name,kind){
+let depth=d-68,W=w-85,hh=Math.max(32,Math.min(H*.63,180))
+move(name,'slide',0,y,1,()=>{if(kind==='inner')box(0,y-H*.15,f-40,w-70,H*.48,14,metal);else front(0,y,w,H)
+let bottom=y-H/2+35
+let count=kind==='cargo'?Math.max(2,Math.floor(H/360)):1
+for(let i=0;i<count;i++){let b=bottom+i*(H-50)/count
+box(0,b,0,W,13,depth,inside)
+for(let s of [-1,1]){box(s*(W/2-6),b+hh/2,0,12,kind==='cargo'?35:hh,depth,rail===2?inside:metal)
+if(kind==='cargo')box(s*(W/2-6),b+108,0,9,12,depth,metal)
+if(!i)box(s*(W/2+10),b+(rail===2?-10:21),0,16,18,depth-10,metal)}
+box(0,b+hh/2,-depth/2+7,W,hh,14,inside)
+if(kind==='bins')for(let s of [-1,1]){box(s*W/4,b+H*.29,0,W*.45,H*.56,depth*.84,'#667575');box(s*W/4,b+H*.57,0,W*.40,6,depth*.76,black)}
+if(kind==='cargo')for(let s of [-1,1])box(s*(W/2-7),b+52,-depth*.45,12,105,14,metal)
+}})}
+let middle=pl+hi/2,n=m.shelves??Math.max(1,Math.floor(hi/330))
+if(isSink(m.top))n=0;if(k==='utility')n=m.shelves??1
+if(['one','two','glass','glasses','open','wine','slat','lift','lifts','dry','hood','utility','fridge'].includes(k)){
+for(let i=1;i<=n;i++)shelf(pl+hi*i/(n+1))
+if(k==='wine')for(let x=165;x<w-60;x+=165)box(x-w/2,middle,-14,14,hi-30,d-38,'wood')
+if(k==='dry')for(let x=60;x<w-45;x+=32)box(x,pl+75,0,4,91,d-80,metal).position.x-=w/2
+}
+if(drawer){let count=+k[1],weights=k==='d3a'?[2,1,1]:k==='d3b'?[2,2,1]:Array(count).fill(1),y=pl;for(let i=0;i<count;i++){let size=hi*weights[i]/weights.reduce((a,b)=>a+b);tray(y+size/2,size,'Ящик '+(count-i));y+=size}}
+else if(k==='heat'){heater(m.insert,0,(h-gear[m.insert][4])/2,0);if(!m.exposed)pair(middle,hi,'slat')}
+else if(k==='blindL'||k==='blindR'){let side=k==='blindL'?-1:1;shelf(middle);box(side*w*.25,middle,f-10,w/2-5,hi-8,20,paint);swing(-side*w*.25,middle,w/2,hi,side)}
+else if(k==='cells'||k==='divided'){for(let i=1;i<=n;i++)shelf(pl+hi*i/(n+1));box(0,middle,-15,18,hi-25,d-45,inside);if(k==='divided')pair(middle,hi)}
+else if(k==='single'){shelf(pl+hi*.7);tray(pl+hi*.85,hi*.3,'Ящик')}
+else if(k==='inner'){for(let i=0;i<(c===2?5:3);i++){let H=hi/(c===2?5:3);tray(pl+H*(i+.5),H,'Ящик '+(i+1),'inner')}pair(middle,hi)}
+else if(k==='empty'){box(0,pl+35,0,w-42,20,d-40,inside)}
+else if(k==='cargo'||k==='bins')tray(middle,hi,k==='cargo'?'Корзины':'Контейнеры',k)
+else if(k==='mix'){tray(pl+hi*.84,hi*.32,'Верхний ящик');shelf(pl+hi*.68);shelf(pl+hi*.34);pair(pl+hi*.34,hi*.68)}
+else if(k==='two'||k==='sink'||k==='dry'||k==='glasses')pair(middle,hi,k==='glasses'?'glass':'solid')
+else if(k==='fridge'){swing(0,pl+hi*.18,w,hi*.36,1,'Морозильник');swing(0,pl+hi*.68,w,hi*.64,1,'Холодильник')}
+else if(k==='lift'||k==='lifts'||k==='hood'){
+let N=k==='lifts'?2:1
+for(let i=0;i<N;i++){let Y=pl+hi*(i+.5)/N,H=hi/N;for(let s of [-1,1])box(s*(w/2-34),Y+H*.28,f-85,24,66,120,metal)
+move(N===1?'Подъёмный фасад':i?'Верхний фасад':'Нижний фасад','lift',0,Y+H/2,1,()=>front(0,Y,w,H))}
+if(k==='hood'){box(0,28,f+5,w,54,30,metal);box(0,24,f+22,w*.95,28,5,black);for(let j of [-1,1])box(j*w*.35,-2,0,85,6,36,'#fff2bf');box(0,hi*.5,0,w*.5,hi*.85,d*.5,metal)}}
+else if(k==='wash'||k==='tower'||k==='oven'||k==='micro'){
+let size=k==='wash'?hi:Math.min(k==='micro'?400:595,hi*.8),y=pl+(k==='tower'||k==='micro'&&c===2?hi*.42:hi-size)
+if(y-pl>45){shelf(y);if(y-pl>400)swing(0,(pl+y)/2,w,y-pl,1,'Нижняя дверца');else tray((pl+y)/2,y-pl,'Нижний ящик')}
+if(pl+hi-y-size>45){shelf(y+size);swing(0,(y+size+pl+hi)/2,w,pl+hi-y-size,1,'Верхняя дверца')}
+box(0,y+size/2,-f+28,w-43,size-24,26,black)
+for(let j of [.25,.52,.76])box(0,y+size*j,-18,w-64,11,d-75,metal)
+move(k==='wash'?'Посудомойка':k==='micro'?'СВЧ':'Духовка',k==='micro'?'hinge':'drop',k==='micro'?-w/2:0,y,1,()=>{
+if(k==='wash'){front(0,y+size/2,w,size);box(0,y+size-42,f+8,w-5,55,26,metal)}
+else{box(0,y+size/2,f-5,w-7,size-5,30,black);box(0,y+size*.43,f+11,w*.82,size*.54,4,'#101416');box(0,y+size*.76,f+35,w*.87,24,45,metal);for(let x of [-1,1])box(x*w*.33,y+size*.9,f+20,38,20,38,metal,cyl).rotation.x=1.57;box(0,y+size*.9,f+12,65,14,6,'#cfb987')}})}
+else if(k==='niche'){shelf(pl+hi*.34);swing(0,pl+hi*.67,w,hi*.66)}
+else if(k!=='open'&&k!=='wine')swing(0,middle,w,hi,m.reverse?-1:1,'Дверца',k)
+if(m.top!=null)surface(m.top,h,offsetX(m));if(types[t].k==='stove')surface(6,h)
+if(preview&&a.moves.length&&!m.insert&&c!==4){a.moves.forEach((v,i)=>{if(v.kind==='hinge'&&i===0)v.apply(.63);if(v.kind==='slide'&&i===a.moves.length-1)v.apply(.48)})}
+
+a.traverse(o=>{if(o.isMesh&&o.geometry===cube&&o.scale.x>65&&o.scale.y>9&&o.scale.z>7){let edge=new T.LineSegments(edges,plain?pencil:ink);edge.raycast=()=>{};o.add(edge)}if(!preview&&o.userData.front&&bare)o.visible=false;if(!preview&&plain&&o.isMesh&&o.material!==material(black))o.material=material(o.parent.userData.part!=null?'#f7f8f8':'#cbd4d6')})
+return a}
+let tick=0
+function animate(){
+tick=0;let more=false
+parts.forEach((g,i)=>g.moves?.forEach((a,j)=>{let end=faceState(p.a[i])[j]?1:0;let delta=end-a.value;if(Math.abs(delta)>.004){a.value+=delta*.18;more=true}else a.value=end;a.apply(a.value)}))
+draw();if(more)tick=requestAnimationFrame(animate)
+}
+function togglePart(i,j){
+if(topView||!parts[i]?.moves?.[j])return
+if(bare){bare=false;build()}
+let state=faceState(p.a[i]);state[j]=!state[j];if(!tick)animate();ui()
+}
+function allDoors(v){if(topView)mode(false);if(bare){bare=false;build()}
+parts.forEach((g,i)=>g.moves.forEach((_,j)=>faceState(p.a[i])[j]=v));if(!tick)animate();ui()}
+function viewChange(k){
+if(topView)mode(false)
+if(k===0){bare=!bare;if(bare)p.a.forEach(m=>opened.delete(m))}if(k===1)plain=!plain;if(k===2)showWalls=!showWalls
+if(k===3){az=0;el=.08;zoom=1}
+if(k===4){focusMode=!focusMode;zoom=1;if(focusMode){az=-.48;el=.39}}
+build();ui()}
+function details(m){
+let actions=parts[sel]?.moves||[],has=k=>actions.some(a=>a.kind===k)
+let choose=(key,title,opts,v)=>'<label>'+title+'<select onchange="change(\''+key+'\',+this.value)">'+opts.map((s,i)=>'<option value="'+i+'" '+(v===i?'selected':'')+'>'+s+'</option>').join('')+'</select></label>'
+let html='<button class="wide on" onclick="viewChange(4)">'+(focusMode?'Вернуть кухню':'Рассмотреть отдельно')+'</button>'
+if(topView)return '<button onclick="mode(false);ui()">Посмотреть в 3D</button>'
+if(actions.length)html+='<h3>Открывание</h3>'+actions.map((a,j)=>'<button class="wide '+(faceState(m)[j]&&!bare?'on':'')+'" onclick="togglePart(sel,'+j+')">'+a.name+'<small>'+(faceState(m)[j]&&!bare?'Закрыть':'Открыть')+'</small></button>').sort((a,b)=>a.includes('Ящик ')?a.split('Ящик ')[1][0]-b.split('Ящик ')[1][0]:0).join('');if(actions.length&&!has('cold'))html+='<h3>Фурнитура</h3>'+choose('handle','Ручка',handleNames,m.handle??p.handles)
+if(has('slide'))html+=choose('rail','Направляющие',slides,m.rail??0)
+if(has('hinge'))html+=choose('hinge','Петли',angles.map(x=>x+'°'),m.hinge??1)
+if(has('lift'))html+=choose('lift','Подъёмник',['Стандартный · 80°','Широкий угол · 104°'],m.lift??0)
+if(actions.length===1&&has('hinge'))html+=choose('reverse','Сторона петель',['Слева','Справа'],m.reverse??0)
+if(isCorner(m)||['one','two','open','wine','glass','glasses','slat','lift','lifts','dry','hood','utility','fridge'].includes(types[m.t].k))html+=choose('shelves','Количество полок',Array.from({length:11},(_,i)=>i),m.shelves??(types[m.t].k==='utility'?1:Math.max(1,Math.floor((m.h-(types[m.t].c===0?143:types[m.t].c===2?105:0))/330))))
+return html+'<h3>Габариты и положение</h3>'
+}
+function hardware(m){
+let acts=parts[p.a.indexOf(m)]?.moves||furniture(m,true).moves,has=k=>acts.some(a=>a.kind===k)
+return [m.led?"Подсветка "+lightNames[m.led]+" · "+(m.power??75)+" %":"",acts.length&&!has("cold")?handleNames[m.handle??p.handles]:'',has('hinge')?'Петли '+angles[m.hinge??1]+'°':'',has('slide')?slides[m.rail??0]:'',has('lift')?'Подъёмник '+(m.lift?'104°':'80°'):''].filter(Boolean).join(', ')
+}
+function syncTools(){
+$('#tools').style.display=topView?'none':'flex'
+;[bare,plain,!showWalls].forEach((v,i)=>$('#v'+i).classList.toggle('on',v))
+$('#v2').textContent=showWalls?'Скрыть стены':'Вернуть стены'
+$('#all').textContent=parts.some((g,i)=>g.moves?.some((a,j)=>faceState(p.a[i])[j]))?'Закрыть всё':'Открыть всё'
+$('#all').onclick=()=>allDoors($('#all').textContent==='Открыть всё')
+$('#return').hidden=!focusMode
+}
+function thumb(i){if(cache[i])return cache[i];let s=lit(),m=item(i),g=furniture(m,true);s.add(g);let l=Math.max(m.w+m.d*.45,m.h+m.d*.39)*.62,c=new T.OrthographicCamera(-l,l,l,-l,1,15000);c.position.set(isCorner(m)?3800:1650,(isCorner(m)?3700:1180)+m.h/2,4500);c.lookAt(0,m.h/2,0);renderer.setSize(192,192,false);renderer.render(s,c);cache[i]=canvas.toDataURL();if(scene)draw();return cache[i]}
+function place(m,g){let [w,d]=dims(m);g.position.set(m.x+w/2,m.y,m.z+d/2);g.rotation.y=m.r*Math.PI/2}
+function build(){if(sel<0||topView)focusMode=false;if(scene)scene.traverse(o=>{if(o.userData.tile){o.geometry.dispose();o.material.map.dispose();o.material.dispose()}if(o.userData.diode)o.material.dispose();if(o.isDirectionalLight)o.shadow.dispose();if(o.userData.plan){o.material.map.dispose();o.material.dispose()}if(o.isLineSegments&&o.geometry!==edges){o.geometry.dispose();o.material.dispose()}});scene=lit();if(!topView)sunShadows(scene);walls=[];parts=[];let {W,D,H}=p;group3=scene;if(!focusMode)box(W/2,-43,D/2,W+12,85,D+12,'floor')
+function wall(x,z,w,d,dir){let g=group3=new T.Group();scene.add(g);walls.push([g,dir]);box(x,H/2,z,w,H,d,p.wallColor||'#eeefeb');backsplash(dir,g);box(x,48,z,w+18,95,d+18,'#d7d9d4')
+}
+wall(W/2,-40,W,80,0);wall(W+40,D/2,80,D,1);wall(W/2,D+40,W,80,2);wall(-40,D/2,80,D,3);makeWindow()
+p.a.forEach((m,i)=>{let g=topView?block(m):furniture(m);if(focusMode&&i!==sel)g.visible=false;place(m,g);scene.add(g);parts.push(g);addLed(m,g);if(!topView)g.traverse(o=>{if(o.isMesh&&!o.material.transparent)o.castShadow=true});if(pending?fits(m,pending.id)&&i!==pending.from:i===sel&&!focusMode&&!bare||conflict(m)){if(!g.visible)return;let bounds=new T.Object3D();bounds.add(new T.Mesh(cube));bounds.children[0].scale.set(m.w,m.h,m.d);bounds.children[0].position.y=m.h/2;place(m,bounds);let line=new T.BoxHelper(bounds,pending?0x009879:conflict(m)?0xd34c32:0x008e77);line.material.depthTest=false;line.renderOrder=10;scene.add(line)}});plumbing();syncTools();draw()}
+function draw(){let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);let {W,D,H}=p,a=topView?0:az,b=topView?Math.PI/2-.00001:el,dx=Math.sin(a)*Math.cos(b),dz=Math.cos(a)*Math.cos(b),u=Math.abs(Math.sin(a)),v=Math.abs(Math.cos(a)),size=Math.max((W*v+D*u+150)*h/w,(W*u+D*v)*Math.sin(b)+H*Math.cos(b)+150)*1.17/zoom
+let focus=focusMode&&p.a[sel];if(focus)size=Math.max((focus.w+focus.d+300)*h/w,focus.h+focus.d*.55+300)*1.25/zoom;cam.top=size/2;cam.bottom=-size/2;cam.left=-size*w/h/2;cam.right=-cam.left;cam.updateProjectionMatrix();let y=topView?0:H*.46;cam.position.set(W/2+dx*20000,y+Math.sin(b)*20000,D/2+dz*20000);cam.lookAt(W/2,y,D/2)
+if(focus){let center=parts[sel].position.clone();center.y+=focus.h/2;let ang=a+focus.r*Math.PI/2+(isCorner(focus)?1.15:0);cam.position.copy(center).add(new T.Vector3(Math.sin(ang)*Math.cos(b),Math.sin(b),Math.cos(ang)*Math.cos(b)).multiplyScalar(20000));cam.lookAt(center)}
+walls.forEach(([g,i])=>g.visible=showWalls&&!focusMode&&!topView&&[dz,-dx,-dz,dx][i]>.025);renderer.render(scene,cam)}
+function scale(v){zoom=clamp(zoom*v,.35,5);draw()}
+function fit(){if(focusMode){focusMode=false;build();ui()}az=p.side===3?.52:-.52;el=.49;zoom=1;draw()}
+function mode(v){topView=v;layer.style.display=v?'block':'none';$('#plan').classList.toggle('on',v);$('#three').classList.toggle('on',!v);$('.hint').textContent=v?'Перетащите шкаф для перемещения':'Нажмите на фасад, чтобы открыть';build();ui()}
+new ResizeObserver(draw).observe(canvas)
+let ray=new T.Raycaster(),drag
+function pointer(e){let r=canvas.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);return ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),new T.Vector3())}
+canvas.onpointerdown=e=>{let start=pointer(e),hit=ray.intersectObjects(parts.filter(o=>o.visible),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true}),o=hit?.object,part;while(o&&!parts.includes(o)){part=o.userData.part??part;o=o.parent}if(windowGroup&&windowGroup.parent.visible&&!pending){let glass=ray.intersectObject(windowGroup,true)[0];if(glass&&(!hit||glass.distance<hit.distance)){let origin=glassPoint(e);if(origin){drag={glass:true,origin,x:e.clientX,y:e.clientY,left:p.wx,bottom:p.wy};canvas.setPointerCapture(e.pointerId);return}}}let idx=parts.indexOf(o);drag={start,idx,part,x:e.clientX,y:e.clientY,a:az,b:el,m:{...p.a[idx]}};canvas.setPointerCapture(e.pointerId)}
+canvas.onpointermove=e=>{if(!drag)return;let {start,idx,x,y,a,b,m}=drag,dx=e.clientX-x,dy=e.clientY-y;if(!drag.moved&&Math.hypot(dx,dy)<4)return
+if(drag.glass){moveGlass(e);return}if(idx<0||focusMode||pending){if(!topView){az=a-dx*.009;el=clamp(b+dy*.007,.08,1.48);draw()}}
+else{if(!drag.moved){record();sel=idx}let pos=pointer(e).sub(start),obj=p.a[idx],[w,d]=dims(obj)
+function snap(v,max,axis){let opts=[0,max];for(let other of p.a)if(other!==obj){let k=axis?'z':'x';opts.push(other[k]+dims(other)[axis],other[k]-[w,d][axis])}let near=opts.sort((a,b)=>Math.abs(a-v)-Math.abs(b-v))[0];return clamp(Math.abs(near-v)<45?near:Math.round(v/10)*10,0,max)}
+obj.x=snap(m.x+pos.x,p.W-w,0);obj.z=snap(m.z+pos.z,p.D-d,1);place(obj,parts[idx]);draw()}drag.moved=true}
+canvas.onpointerup=canvas.onpointercancel=()=>{if(!drag)return;if(drag.glass){drag=null;tab=1;sel=-1;panel.scrollTop=0;refresh();return}if(pending&&!drag.moved){let i=drag.idx;drag=null;if(i>=0)install(i);return}if(!drag.moved&&drag.idx>=0&&drag.part!=null){let {idx,part}=drag;if(sel!==idx){sel=idx;build()}tab=3;panel.scrollTop=0;togglePart(idx,part)}
+else if(!focusMode&&(!drag.moved||drag.idx>=0)){sel=drag.idx;tab=sel<0?0:3;panel.scrollTop=0;refresh()}drag=null}
+canvas.onwheel=e=>{e.preventDefault();scale(e.deltaY<0?1.1:1/1.1)}
+document.onkeydown=e=>{if(pending){if(e.key==='Escape')cancelGear();return}if(dlg.open||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='Delete')removeItem();if(e.ctrlKey&&['KeyZ','KeyY'].includes(e.code)){e.preventDefault();back(e.code==='KeyY'||e.shiftKey)}}
+
+function modal(title,body){dlg.innerHTML='<button style="float:right" onclick="dlg.close()">Закрыть</button><h2>'+title+'</h2>'+body;dlg.showModal()}
+function projects(){modal('Проекты','<p>Текущая кухня автоматически сохраняется в этом браузере. Чтобы перенести её на другой компьютер, сохраните файл проекта.</p><div class="row wrap"><button onclick="file.click()">Открыть файл</button><button onclick="save()">Сохранить JSON</button></div><h3>Новый проект</h3>'+layouts()+'<p>Новый проект заменит текущий. Изменение можно отменить.</p>')}
+function download(url,ext){let a=document.createElement('a');a.href=url;a.download=p.name+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function save(){download(URL.createObjectURL(new Blob([JSON.stringify(p)],{type:'application/json'})),'json')}
+function shot(){draw();download(canvas.toDataURL(),'png')}
+function rows(){return p.a.map((m,i)=>[i+1,types[m.t].n,m.w,m.h,m.d,m.y,m.x,m.z,m.r*90,colors[m.color<0?p.colors[types[m.t].c]:m.color],conflict(m)?'Проверить':'',hardware(m),[gearName(m.top),gearName(m.insert),m.port&&outletType(m)>=0?portNames[outletType(m)]+' № '+(ports().findIndex(o=>o.id===m.port)+1):''].filter(Boolean).join(', '),m.offset||0])}
+function portSummary(){return ports().length?'<h3>Отверстия в стенах · мм</h3>'+ports().map((o,i)=>'<p>'+portNames[o.kind]+' № '+(i+1)+' · '+wallNames[o.wall]+' стена · Ø '+o.dia+'<br>По стене '+o.pos+' · от пола '+o.y+'</p>').join('')+'<p>'+advisory+'</p>':''}
+function report(){modal('Спецификация',('<p>Стены · '+(p.wallColor||wallSwatches[0]).toUpperCase()+'<br>Фартук · '+(p.tile?tiles[p.tile][0]+' · высота '+(p.tileHeight||600)+' мм':'без плитки')+'</p>')+'<p>Габариты модулей в миллиметрах. Ширина × высота × глубина.</p><div id="list"><table>'+rows().map(a=>'<tr><td>'+a[0]+'</td><td>'+a[1]+'<br>'+a[12]+'<br><small>'+a[11]+'</small></td><td>'+a.slice(2,5).join(' × ')+'</td><td class="danger">'+a[10]+'</td></tr>').join('')+'</table>'+portSummary()+'</div><p>Всего модулей — '+p.a.length+'</p><button class="primary" onclick="csv()">Скачать CSV</button>')}
+function csv(){download(URL.createObjectURL(new Blob(['\ufeff№;Модуль;Ширина;Высота;Глубина;От пола;Слева;От стены;Поворот;Цвет;Проверка;Фурнитура;Оборудование;Сдвиг по столешнице\r\n'+rows().map(r=>r.join(';')).join('\r\n')+(ports().length?'\r\n\r\n№;Канал;Стена;По стене, мм;Высота, мм;Диаметр, мм\r\n'+ports().map((o,i)=>[i+1,portNames[o.kind],wallNames[o.wall],o.pos,o.y,o.dia].join(';')).join('\r\n'):'')],{type:'text/csv;charset=utf-8'})),'csv')}
+$('#file').onchange=async e=>{try{let q=JSON.parse(await e.target.files[0].text()),num=(v,l=0,h=12000)=>Number.isInteger(v)&&v>=l&&v<=h
+if((q.wallColor!==undefined&&(typeof q.wallColor!=='string'||!/^#[0-9a-f]{6}$/i.test(q.wallColor)))||(q.tile!==undefined&&!num(q.tile,0,tiles.length-1))||(q.tileHeight!==undefined&&!num(q.tileHeight,100,2000)))throw Error()
+if(q.ports!==undefined&&(!Array.isArray(q.ports)||q.ports.length>100||!q.ports.every(o=>num(o.id,1,100000)&&num(o.kind,0,1)&&num(o.wall,0,3)&&Number.isFinite(o.pos)&&Number.isFinite(o.y)&&num(o.dia,50,500))))throw Error()
+if(!num(q.W,1500)||!num(q.D,1500)||!num(q.H,2300,6000)||typeof q.name!=='string'||!num(q.handles,0,3)||!Array.isArray(q.colors)||q.colors.length!==5||!q.colors.every(c=>num(c,0,11))||!Array.isArray(q.a)||q.a.length>500||!q.a.every(m=>num(m.t,0,types.length-1)&&num(m.w,150,3000)&&num(m.d,150,2000)&&num(m.h,250,4000)&&num(m.x)&&num(m.z)&&num(m.y)&&num(m.color,-1,11)&&num(m.r,0,3)&&(m.led===undefined||num(m.led,0,3))&&(m.power===undefined||num(m.power,10,100))&&(m.top==null||num(m.top,0,7))&&(m.insert==null||num(m.insert,8,17))&&(m.offset==null||num(m.offset,-3000,3000))&&(m.port==null||num(m.port,0,100000))&&(m.bend==null||num(m.bend))&&Object.entries({handle:5,rail:2,hinge:2,lift:1,reverse:1,shelves:10}).every(([k,v])=>m[k]===undefined||num(m[k],0,v))))throw Error()
+record();p=migrate(q);sel=-1;tab=0;dlg.close();refresh();fit()}catch{dlg.close();notify('Не удалось прочитать файл проекта')}e.target.value=''}
+
+
+
+const layer=document.createElement('select')
+layer.style='display:none;position:absolute;bottom:40px;left:12px;width:auto'
+layer.innerHTML='<option value="0">Нижний ряд</option><option value="1">Верхний ряд</option><option value="2">Антресоли</option>'
+$('#stage').append(layer)
+layer.onchange=()=>{sel=-1;ui();build()}
+function level(m){return types[m.t].c===4?(m.y>950?1:0):[0,1,0,2][types[m.t].c]}
+function block(m){
+let g=group3=new T.Group(),[w,d]=dims(m),t=types[m.t]
+g.visible=level(m)==layer.value||t.c===2&&layer.value==='1'
+if(!g.visible)return g;if(isCorner(m))return cornerPlan(m,g)
+let c=document.createElement('canvas');c.width=w;c.height=d
+let ctx=c.getContext('2d');ctx.fillStyle=conflict(m)?'#ffd8cc':p.a[sel]===m?'#a1dac9':'#fafcfc';ctx.fillRect(0,0,w,d);ctx.strokeStyle='#495f60';ctx.lineWidth=9;ctx.strokeRect(0,0,w,d)
+ctx.fillStyle=colors[m.color<0?p.colors[t.c]:m.color]
+let edge=[[5,d-32,w-10,27],[w-32,5,27,d-10],[5,5,w-10,27],[5,5,27,d-10]][m.r];ctx.fillRect(...edge)
+ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#213837';let fs=Math.min(84,w/5,d/4);ctx.font='bold '+fs+'px Arial';ctx.fillText(String(m.w),w/2,d/2-fs*.45,w*.86);ctx.font=fs*.78+'px Arial';ctx.fillText([gearName(m.top),gearName(m.insert)].filter(Boolean).join(" + ")||t.n,w/2,d/2+fs*.56,w*.85)
+let map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;let mesh=box(0,m.h,0,w,1,d,'#ffffff');mesh.rotation.y=-m.r*Math.PI/2;mesh.material=new T.MeshBasicMaterial({map});mesh.userData.plan=true;return g}
+
+// Отделка стен и рабочей зоны
+const tiles=[
+ ['Без плитки',0,0,'#ffffff'],
+ ['Белый кабанчик',200,100,'#f5f6f3','#a3aaa9',1],
+ ['Шалфей',75,200,'#779d8d','#dce3db',0],
+ ['Терракота',150,150,'#ba7458','#e7cbbb',0],
+ ['Мрамор',600,300,'#e6e5e0','#b6b4ae',0],
+ ['Синяя мозаика',65,65,'#36667b','#cedadc',0],
+ ['Песочный',300,100,'#d7c3a9','#a79078',1],
+ ['Графит',250,100,'#41494d','#838c8e',1]
+]
+const wallSwatches=['#eeefeb','#ffffff','#e3d6c6','#c8b7a3','#bac9bc','#9eadae','#8699ae','#c88c72','#707e86','#454951']
+const lightNames=['Без подсветки','Тёплый · 3000 К','Нейтральный · 4000 К','Холодный · 6000 К']
+const glow=['','#ffcb86','#fff2d6','#d2e8ff'],tileImages=[],previews=[]
+function tileImage(id){
+ if(tileImages[id])return tileImages[id]
+ const [,w,h,fill,grout,stagger]=tiles[id],c=document.createElement('canvas')
+ let W=w*4,H=h*4,s=Math.min(1,1024/Math.max(W,H))
+ c.width=Math.round(W*s);c.height=Math.round(H*s)
+ const pen=c.getContext('2d');pen.scale(c.width/W,c.height/H)
+ pen.fillStyle=grout;pen.fillRect(0,0,W,H)
+ for(let row=0;row<4;row++)for(let col=-1;col<4;col++){
+  let x=(col+(row%2)*stagger/2)*w,y=row*h,b=id===5?2:3
+  pen.save();pen.translate(x,y)
+  pen.fillStyle=fill;pen.fillRect(b/2,b/2,w-b,h-b)
+  let shine=pen.createLinearGradient(0,0,0,h)
+  shine.addColorStop(0,'#ffffff4d');shine.addColorStop(.12,'#ffffff0d');shine.addColorStop(.93,'#00000006');shine.addColorStop(1,'#00000016')
+  pen.fillStyle=shine;pen.fillRect(b/2,b/2,w-b,h-b)
+  pen.fillStyle='rgba(10,30,40,'+((row*7+(col+4)%4*3)%8)*(id===5?.04:.012)+')';pen.fillRect(b/2,b/2,w-b,h-b)
+  if(id===4){pen.strokeStyle='#a1a1a046';for(let j=0;j<12;j++){pen.beginPath();pen.moveTo(j*7+row*90,h-2);pen.bezierCurveTo(120+j*8,180,360+row*40,175+j*3,500-j*5,2);pen.stroke()}}
+  pen.restore()
+ }
+ return tileImages[id]=c
+}
+function decor(key,value){
+ record();p[key]=value
+ if(topView||focusMode||!showWalls){focusMode=false;showWalls=true;mode(false)}
+ refresh()
+}
+function ledOptions(v){return lightNames.map((n,i)=>'<option value="'+i+'" '+(v===i?'selected':'')+'>'+n+'</option>').join('')}
+function lightRow(v){record();for(let m of p.a)if(types[m.t].c===1)m.led=v;refresh()}
+function lightPanel(m){
+ if(types[m.t].c!==1)return ''
+ return '<div class="lighting"><label>Подсветка под шкафом<select onchange="change(\'led\',+this.value)">'+ledOptions(m.led||0)+'</select></label>'+(m.led?'<label>Яркость · '+(m.power??75)+' %<input aria-label="Яркость" type="range" min="10" max="100" step="5" value="'+(m.power??75)+'" onchange="change(\'power\',+this.value)"></label>':'')+'</div>'
+}
+function finishPanel(){
+ let id=p.tile||0,color=p.wallColor||wallSwatches[0],upper=p.a.filter(m=>types[m.t].c===1),levels=new Set(upper.map(m=>m.led||0))
+ return '<h2>Отделка</h2><h3>Цвет стен</h3><div class="wallPicker">'+wallSwatches.map((c,i)=>'<button aria-label="Стены · '+['Молочный','Белый','Лён','Песок','Шалфей','Серо-зелёный','Голубой','Глина','Сланец','Антрацит'][i]+'" style="background:'+c+'" class="'+(c===color?'chosen':'')+'" onclick="decor(\'wallColor\',wallSwatches['+i+'])"></button>').join('')+'</div><label class="customColor"><input type="color" value="'+color+'" onchange="decor(\'wallColor\',this.value)">Свой цвет · '+color.toUpperCase()+'</label>'+
+ '<h3>Фартук над столешницей</h3><div class="tileOptions">'+tiles.map(([n,w,h],i)=>'<button aria-pressed="'+(id===i)+'" class="'+(id===i?'chosen':'')+'" onclick="decor(\'tile\','+i+')"><span style="'+(i?'background-image:url('+(previews[i]??=tileImage(i).toDataURL())+');background-size:'+Math.min(600,w*1.1)+'px auto':'background:linear-gradient(155deg,#fff 48%,#b5bfc4 49%,#b5bfc4 51%,#fff 52%)')+'"></span>'+n+'</button>').join('')+'</div>'+
+ (id?'<p>'+tiles[id][0]+' · '+tiles[id][1]+' × '+tiles[id][2]+' мм</p><label>Высота фартука, мм<input type="number" min="100" max="2000" step="10" onkeydown="if(event.keyCode===13)this.blur()" value="'+(p.tileHeight||600)+'" onchange="decor(\'tileHeight\',Math.round(clamp(+this.value,100,2000)))"></label>':'')+
+ '<h3>Подсветка верхнего ряда</h3>'+(upper.length?'<select aria-label="Подсветка верхнего ряда" onchange="lightRow(+this.value)">'+(levels.size>1?'<option disabled selected>Разные настройки</option>':'')+ledOptions(levels.size>1?-1:upper[0].led||0)+'</select><small>Яркость и оттенок каждого шкафа можно изменить в его свойствах.</small>':'<p>Добавьте навесной шкаф для подсветки.</p>')+'<h3>Мебель</h3>'
+}
+function backsplash(dir,parent){
+ if(!p.tile||topView||focusMode)return
+ const [,tw,th]=tiles[p.tile],axis=dir%2
+ for(let m of p.a){
+  if(types[m.t].c!==0||types[m.t].k==='bar')continue
+  let [w,d]=dims(m),gap=[m.z,p.W-m.x-w,p.D-m.z-d,m.x][dir]
+  if(gap<0||gap>80)continue
+  let bottom=m.y+m.h,end=Math.min(p.H,bottom+(p.tileHeight||600)),start=axis?m.z:m.x,stop=start+(axis?d:w)
+  // Продолжение плитки по боковой стене в углу.
+  let segments=[[start,stop,bottom,end]]
+  if(dir===p.side&&p.window){
+   let lo=p.wx,hi=lo+p.ww
+   segments=[[start,Math.min(stop,lo),bottom,end],[Math.max(start,hi),stop,bottom,end],[Math.max(start,lo),Math.min(stop,hi),bottom,Math.min(p.wy,end)],[Math.max(start,lo),Math.min(stop,hi),Math.max(p.wy+p.wh,bottom),end]]
+  }
+  for(let [a,b,y,z] of segments){
+   if(b<=a||z<=y)continue
+   let map=new T.CanvasTexture(tileImage(p.tile));map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping
+   map.repeat.set((b-a)/(4*tw),(z-y)/(4*th));map.offset.set((dir===0||dir===3?a:-b)/(4*tw),(y-bottom)/(4*th));map.anisotropy=4
+   let panel=new T.Mesh(new T.PlaneGeometry(b-a,z-y),new T.MeshLambertMaterial({map}))
+   let mid=(a+b)/2;panel.position.set([mid,p.W-6,mid,6][dir],(y+z)/2,[6,mid,p.D-6,mid][dir])
+   panel.rotation.y=-dir*Math.PI/2;panel.receiveShadow=true;panel.userData.tile=true;parent.add(panel)
+  }
+ }
+}
+const ledBody=new T.BoxGeometry(),stripCover=new T.MeshLambertMaterial({color:'#989e9f'})
+function addLed(m,g){
+ if(topView||!m.led||types[m.t].c!==1||!g.visible)return
+ let len=m.w-60,z=isCorner(m)?-m.d/2+arm(m)*.65:m.d*.19,brightness=(m.power??75)/75
+ let rail=new T.Mesh(ledBody,stripCover);rail.scale.set(len,10,26);rail.position.set(0,-5,z);g.add(rail)
+ let diode=new T.Mesh(ledBody,new T.MeshBasicMaterial({color:new T.Color(glow[m.led]).multiplyScalar(brightness*1.35)}))
+ diode.userData.diode=true;diode.scale.set(len-6,5,21);diode.position.set(0,-12,z);g.add(diode)
+ let lamp=new T.PointLight(glow[m.led],brightness*270000*Math.min(m.w/600,1.5),1050,2)
+ lamp.position.set(0,-115,z);g.add(lamp)
+}
+
+
+const cornerStart=types.length
+cats.push('Угловые')
+for(let [c,label,size,depth,h,y] of [[0,'Тумба',900,600,900,0],[1,'Навесной',650,340,840,1500],[2,'Пенал',1000,600,2340,0],[3,'Антресоль',900,600,330,2340]]){
+ for(let open of [false,true])types.push({c,n:label+(open?' · полки':' · 2 двери'),w:size,d:size,h,y,k:'corner',depth,open})
+}
+const isCorner=m=>types[m.t].k==='corner'
+function arm(m){return Math.min(types[m.t].depth,Math.min(m.w,m.d)-100)}
+function footprints(m){
+ let [w,d]=dims(m),x=m.x,z=m.z
+ if(!isCorner(m))return [[x,z,w,d]]
+ let a=arm(m),right=m.r>=2,front=m.r===1||m.r===2
+ return [[x,z+(front?d-a:0),w,a],[x+(right?w-a:0),z+(front?0:a),a,d-a]]
+}
+function overlap(m,b){return footprints(m).some(([x,z,w,d])=>footprints(b).some(([X,Z,W,D])=>x<X+W&&X<x+w&&z<Z+D&&Z<z+d))}
+function dock(m,r){m.r=r;let [w,d]=dims(m);m.x=r>=2?p.W-w:0;m.z=r===1||r===2?p.D-d:0}
+const locNames=['Задний левый','Передний левый','Передний правый','Задний правый']
+function pickCorner(t,copy=false){
+ let m=copy?{...p.a[sel]}:item(t)
+ modal(types[t].n+' · '+m.w+' × '+m.d,'<p>Выберите угол комнаты. Остальная мебель останется на месте.</p><div class="grid">'+[0,3,1,2].map(r=>{dock(m,r);return '<button '+(conflict(m)?'disabled':'')+' onclick="insertCorner('+t+','+r+','+copy+')">'+locNames[r]+(conflict(m)?' · занят':'')+'</button>'}).join('')+'</div><p>Если нужный угол занят, освободите его или добавьте модуль на свободный участок.</p><button onclick="dlg.close();add('+t+','+copy+',true)">Найти свободное место</button>')}
+function insertCorner(t,r,copy){let m=copy?{...p.a[sel]}:item(t);dock(m,r);record();sel=p.a.push(m)-1;layer.value=level(m);focusMode=false;az=[.6,2.54,-2.54,-.6][r];tab=3;panel.scrollTop=0;dlg.close();refresh()}
+function cornerModel(m,preview,g,paint,handle,pl,hi){
+ let {w,d,h}=m,A=arm(m),t=types[m.t],wood='#d9caba'
+ function panel(x,y,z,W,H,D,color){return box(x+W/2-w/2,y+H/2,z+D/2-d/2,W,H,D,color)}
+ function L(y,H,color,a=A-24){panel(0,y,0,w,H,a,color);panel(0,y,a,a,H,d-a,color)}
+ if(pl)L(0,pl,'#434742',A-60)
+ if(t.c===0)L(h-38,38,preview?'wood':colors[p.colors[4]],A)
+ panel(0,pl,0,w,hi,16,wood);panel(0,pl,16,16,hi,d-16,wood)
+ panel(w-18,pl,0,18,hi,A-22,paint);panel(0,pl,d-18,A-22,hi,18,paint)
+ L(pl,18,wood);L(pl+hi-18,18,wood)
+ let count=m.shelves??Math.max(1,Math.floor(hi/330))
+ for(let i=1;i<=count;i++)L(pl+hi*i/(count+1)-9,18,wood)
+ if(!t.open)for(let i=0;i<2;i++){
+ let pivot=group3=new T.Group();g.add(pivot);let len=(i?d:w)-A-8
+ pivot.position.set((i?A-10:w-4)-w/2,pl+hi/2,(i?d-4:A-10)-d/2)
+ pivot.userData.part=i;pivot.userData.front=true;pivot.visible=preview||!bare
+ box(i?0:-len/2,0,i?-len/2:0,i?19:len,hi-6,i?len:19,paint)
+ if(handle)box(i?24:-len+40,0,i?-len+40:24,i?27:13,Math.min(160,hi*.55),i?13:27,handle)
+ let apply=v=>pivot.rotation.y=(i?-1:1)*v*angles[m.hinge??1]*Math.PI/180,value=preview?0:+!!faceState(m)[i]
+ apply(value);g.moves.push({name:i?'Боковая дверца':'Фронтальная дверца',kind:'hinge',apply,value})
+ }
+ group3=g;g.traverse(o=>{if(!o.isMesh)return;if(plain&&!preview)o.material=material('#e2e7e8');let line=new T.LineSegments(edges,plain?pencil:ink);line.raycast=()=>{};o.add(line)})
+ return g
+}
+function cornerPlan(m,g){
+ let [W,D]=dims(m)
+ for(let [x,z,w,d] of footprints(m)){
+ let c=document.createElement('canvas');c.width=w;c.height=d;let ctx=c.getContext('2d')
+ ctx.fillStyle=conflict(m)?'#ffd8cc':p.a[sel]===m?'#a1dac9':'#e0eee9';ctx.fillRect(0,0,w,d);ctx.strokeStyle='#416a60';ctx.lineWidth=8;ctx.strokeRect(0,0,w,d)
+ ctx.fillStyle='#213837';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold '+Math.min(75,d/4)+'px Arial';ctx.fillText(w===W?'Угол '+m.w+' × '+m.d:'Г',w/2,d/2,w*.88)
+ let map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace
+ let o=box(0,m.h,0,w,1,d,'#ffffff');o.position.set(x-m.x+(w-W)/2,m.h,z-m.z+(d-D)/2).applyAxisAngle(new T.Vector3(0,1,0),-m.r*Math.PI/2);o.rotation.y=-m.r*Math.PI/2;o.material=new T.MeshBasicMaterial({map});o.userData.plan=true
+ }return g
+}
+
+
+p=p||sample();migrate(p);if(p.side===3)az=.52;refresh();mode(false)
+
+
+
+</script></html>
